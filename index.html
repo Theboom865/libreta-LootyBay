@@ -104,14 +104,20 @@ section.view>*,.hbody>*,.grid3>*,.dsec>*,.gear>*{min-width:0}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:.85rem;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .chip .c{font-family:var(--f-mono);font-size:.75rem;opacity:.7;margin-left:4px}
+/* quality (rarity) filter chips, coloured like the game */
+.chip.rq{display:inline-flex;align-items:center;gap:6px;border-color:color-mix(in srgb,var(--rc) 55%,var(--line))}
+.chip.rq::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--rc)}
+.chip.rq.on{background:color-mix(in srgb,var(--rc) 22%,var(--surface));color:var(--fg);border-color:var(--rc);box-shadow:inset 0 0 0 1px var(--rc)}
+.qlabel{align-self:center;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
 
 /* rarity */
 .r1{--rc:var(--r1)} .r2{--rc:var(--r2)} .r3{--rc:var(--r3)} .r4{--rc:var(--r4)} .r5{--rc:var(--r5)} .r6{--rc:var(--r6)} .r0{--rc:var(--muted)}
 .rtag{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--rc)}
 .rtag::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--rc)}
-.ico{display:inline-grid;place-items:center;flex:none;border-radius:8px;background:radial-gradient(circle at 50% 40%, color-mix(in srgb,var(--rc) 28%,transparent), color-mix(in srgb,var(--rc) 8%,var(--surface2)) 70%);border:1px solid color-mix(in srgb,var(--rc) 45%,var(--line))}
-.ico img{width:100%;height:100%;object-fit:contain;padding:12%;display:block}
+.ico{display:inline-block;position:relative;overflow:hidden;flex:none;vertical-align:middle;border-radius:8px;background:radial-gradient(circle at 50% 40%, color-mix(in srgb,var(--rc) 28%,transparent), color-mix(in srgb,var(--rc) 8%,var(--surface2)) 70%);border:1px solid color-mix(in srgb,var(--rc) 45%,var(--line))}
+.ico img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;padding:12%;display:block;box-sizing:border-box}
 .ico.wide img{padding:8% 6%}
+.ico.tall img{padding:4% 0}
 .ico.sm{border-radius:5px}.ico.sm img{padding:2px}
 .ico.xl{border-radius:12px}
 /* zone badge: which settlement/district level unlocks the item */
@@ -143,7 +149,8 @@ section.view>*,.hbody>*,.grid3>*,.dsec>*,.gear>*{min-width:0}
 .icard .cbody{padding:8px 10px 10px;display:grid;gap:3px;align-content:start;min-width:0}
 .icard .nm{font-weight:600;line-height:1.25;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .icard .meta{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icard .cfoot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}
+.icard .cfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 6px;margin-top:4px}
+.icard .cfoot .zb{flex:none}
 .icard .pr{font-family:var(--f-mono);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filters{display:grid;gap:10px}
 .filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -375,9 +382,28 @@ function ico(icon, r, size=40){
   const ar = (D && D.iconAr && D.iconAr[icon]) || 1;
   const wide = ar >= 1.45;
   const w = wide ? Math.round(size * Math.min(ar, 2.1)) : size;
-  const cls = "ico r" + (r||0) + (wide ? " wide" : "") + (size <= 24 ? " sm" : "") + (size >= 90 ? " xl" : "");
+  const cls = "ico r" + (r||0) + (wide ? " wide" : "") + (ar < 0.6 ? " tall" : "") + (size <= 24 ? " sm" : "") + (size >= 90 ? " xl" : "");
   return `<span class="${cls}" style="width:${w}px;height:${size}px">${src ? `<img src="${src}" alt="" loading="lazy">` : ""}</span>`;
 }
+/* Quality filter: coloured chips, several can be on at once; none on = all qualities. */
+function rarChips(id, rars, sel, counts){
+  return `<div class="chips" id="${id}" role="group" aria-label="Filtrar por calidad"><span class="qlabel">Calidad</span>
+    <button class="chip ${sel.length?"":"on"}" data-r="all" aria-pressed="${!sel.length}">Todas</button>
+    ${rars.map(r => `<button class="chip rq r${r} ${sel.includes(r)?"on":""}" data-r="${r}" aria-pressed="${sel.includes(r)}">${RAR[r]}${counts?`<span class="c">${counts[r]||0}</span>`:""}</button>`).join("")}</div>`;
+}
+function bindRarChips(id, get, set, render){
+  $("#"+id).addEventListener("click", e => {
+    const b = e.target.closest("[data-r]"); if (!b) return;
+    let sel = get();
+    if (b.dataset.r === "all") sel = [];
+    else { const r = +b.dataset.r; sel = sel.includes(r) ? sel.filter(x => x !== r) : [...sel, r]; }
+    set(sel);
+    $$("#"+id+" [data-r]").forEach(c => { const on = c.dataset.r === "all" ? !sel.length : sel.includes(+c.dataset.r); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+    render();
+  });
+}
+const rarOk = (sel, r) => !sel.length || sel.includes(r || 0);
+const asRarList = v => Array.isArray(v) ? v.map(Number) : [];
 function bigImg(icon){ const src = ICONS[icon]; return src ? `<img src="${src}" alt="">` : ""; }
 
 /* ---------- zones: settlement/district level that unlocks an item ---------- */
@@ -640,7 +666,8 @@ function bindPanel(){
 }
 
 /* --- items --- */
-let itemState = Object.assign({cat:"all", rar:"all", q:"", sort:"cat", zone:"all", group:"zone"}, store.get("itemState2", {}));
+let itemState = Object.assign({cat:"all", rar:[], q:"", sort:"cat", zone:"all", group:"zone"}, store.get("itemState2", {}));
+itemState.rar = asRarList(itemState.rar);
 const saveItemState = () => store.set("itemState2", itemState);
 const CAT_ORDER = ["weapons","ammo-grenades","armor-bags","medicine","keys-tools","vehicles","car-upgrades","base","drugs","valuables"];
 function legendHTML(){
@@ -657,16 +684,17 @@ function legendHTML(){
 VIEWS.objetos = () => {
   const zc = {}; D.items.forEach(i => zc[i.z] = (zc[i.z]||0)+1);
   const cc = {}; D.items.forEach(i => cc[i.c] = (cc[i.c]||0)+1);
+  const rc = {}; D.items.forEach(i => rc[i.r||0] = (rc[i.r||0]||0)+1);
   return `<div class="view-head"><div><div class="eyebrow">${D.items.length} objetos</div><h2>Objetos</h2>
   <p>Agrupados por la zona que necesitas para desbloquearlos. Pulsa un objeto para ver cuánto vale, cómo conseguirlo y para qué sirve.</p></div></div>
   ${legendHTML()}
   <div class="filters">
     <div class="chips" id="zoneChips"><button class="chip ${itemState.zone==="all"?"on":""}" data-z="all">Todas las zonas<span class="c">${D.items.length}</span></button>
     ${ZONE_ORDER.map(z => `<button class="chip ${itemState.zone===z?"on":""}" data-z="${z}">${esc(ZONES[z].short)}<span class="c">${zc[z]||0}</span></button>`).join("")}</div>
+    ${rarChips("irar", [1,2,4,5,6], itemState.rar, rc)}
     <div class="filter-row">
       <input id="iq" type="search" placeholder="Buscar por nombre o tipo" value="${esc(itemState.q)}" style="flex:1;min-width:180px" aria-label="Filtrar objetos">
       <select id="icat" aria-label="Categoría"><option value="all">Todas las categorías</option>${CAT_ORDER.map(c=>`<option value="${c}" ${itemState.cat===c?"selected":""}>${CAT_ES[c]} (${cc[c]||0})</option>`).join("")}</select>
-      <select id="irar" aria-label="Rareza"><option value="all">Todas las rarezas</option>${[1,2,4,5,6].map(r=>`<option value="${r}" ${itemState.rar==r?"selected":""}>${RAR[r]}</option>`).join("")}</select>
       <select id="igroup" aria-label="Agrupar">${[["zone","Agrupar por zona"],["cat","Agrupar por categoría"],["none","Sin agrupar"]].map(([v,l])=>`<option value="${v}" ${itemState.group===v?"selected":""}>${l}</option>`).join("")}</select>
       <select id="isort" aria-label="Ordenar">
         ${[["cat","Ordenar: categoría"],["name","Ordenar: nombre"],["sell","Ordenar: precio de venta"],["buy","Ordenar: precio de compra"],["unlock","Ordenar: coste de desbloqueo"],["slot","Ordenar: valor por casilla"],["rar","Ordenar: rareza"]].map(([v,l])=>`<option value="${v}" ${itemState.sort===v?"selected":""}>${l}</option>`).join("")}
@@ -691,7 +719,7 @@ function cardHTML(i){
 }
 function renderItems(){
   const q = itemState.q.toLowerCase().trim();
-  let list = D.items.filter(i => (itemState.zone==="all" || i.z===itemState.zone) && (itemState.cat==="all" || i.c===itemState.cat) && (itemState.rar==="all" || i.r==itemState.rar) && (!q || (i.n+" "+i.t+" "+tType(i.t)+" "+tNote(i.note)).toLowerCase().includes(q)));
+  let list = D.items.filter(i => (itemState.zone==="all" || i.z===itemState.zone) && (itemState.cat==="all" || i.c===itemState.cat) && rarOk(itemState.rar, i.r) && (!q || (i.n+" "+i.t+" "+tType(i.t)+" "+tNote(i.note)).toLowerCase().includes(q)));
   const s = itemState.sort;
   const key = {cat:i=>CAT_ORDER.indexOf(i.c)*1e3 + (i.ti||0), name:i=>0, sell:i=>-(i.sell||0), buy:i=>-(i.buy||0), slot:i=>-((i.sell||0)/slotsOf(i.sz)), rar:i=>-(i.r||0), unlock:i=>(unlockCost(i) ?? 1e12)}[s];
   list.sort((a,b) => { const x=key(a), y=key(b); return x<y?-1:x>y?1:a.n.localeCompare(b.n) || (a.ti||0)-(b.ti||0); });
@@ -706,7 +734,8 @@ function renderItems(){
 function bindItems(){
   $("#zoneChips").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if(!b) return; itemState.zone=b.dataset.z; $$("#zoneChips .chip").forEach(c=>c.classList.toggle("on",c===b)); saveItemState(); renderItems(); });
   $("#iq").addEventListener("input", e => { itemState.q = e.target.value; saveItemState(); renderItems(); });
-  [["#icat","cat"],["#irar","rar"],["#isort","sort"],["#igroup","group"]].forEach(([sel,k]) => $(sel).addEventListener("change", e => { itemState[k] = e.target.value; saveItemState(); renderItems(); }));
+  bindRarChips("irar", () => itemState.rar, v => { itemState.rar = v; saveItemState(); }, renderItems);
+  [["#icat","cat"],["#isort","sort"],["#igroup","group"]].forEach(([sel,k]) => $(sel).addEventListener("change", e => { itemState[k] = e.target.value; saveItemState(); renderItems(); }));
   $("#legend").addEventListener("toggle", e => store.set("legendOpen", e.target.open));
   renderItems();
 }
@@ -992,23 +1021,31 @@ VIEWS.produccion = () => {
 let cargoSort = {k:"openMs", d:1};
 VIEWS.carga = () => `<div class="view-head"><div><div class="eyebrow">${D.cargo.length} tipos de carga</div><h2>Carga: tiempos de apertura y valor</h2>
   <p>La carga va a mano o en el maletero. Se puede vender al contrabandista tal cual o abrir en el banco indicado. "Si te arrestan" es lo que pierdes al ser detenido con ella.</p></div></div>
+  <div class="filters">${rarChips("cargoRar", [...new Set(D.cargo.map(c=>c.rarity))].sort(), cargoRar, D.cargo.reduce((a,c)=>(a[c.rarity]=(a[c.rarity]||0)+1,a),{}))}</div>
   <div class="tbl-wrap"><table id="cargoT"><thead><tr><th class="sort" data-k="name">Carga</th><th class="sort" data-k="group">Grupo</th><th class="sort n" data-k="openMs">Abrir</th><th>Dónde</th><th class="sort n" data-k="sell">Venta</th><th class="sort n" data-k="arrest">Si te arrestan</th></tr></thead><tbody></tbody></table></div>`;
 function renderCargo(){
   const k = cargoSort.k, d = cargoSort.d;
-  const rows = D.cargo.slice().sort((a,b)=>{ const x=a[k], y=b[k]; return (x<y?-1:x>y?1:0)*d || a.rarity-b.rarity; });
-  $("#cargoT tbody").innerHTML = rows.map(c=>{ const it = slugByName(c.name); return `<tr><td><div class="cell-item">${it?ico(it.i,c.rarity,32):`<span class="ico s32 r${c.rarity}"></span>`}<div><div style="font-weight:600">${esc(c.name)}</div><span class="rtag r${c.rarity}">${RAR[c.rarity]}</span></div></div></td><td>${esc(CARGO_GROUP_ES[c.group]||c.group)}</td><td class="n">${humanDur(c.openMs)}</td><td>${esc(c.bench||"No se abre")}</td><td class="n">${money(c.sell)}</td><td class="n">${money(c.arrest)}</td></tr>`; }).join("");
+  const rows = D.cargo.filter(c => rarOk(cargoRar, c.rarity)).sort((a,b)=>{ const x=a[k], y=b[k]; return (x<y?-1:x>y?1:0)*d || a.rarity-b.rarity; });
+  $("#cargoT tbody").innerHTML = rows.map(c=>{ const it = slugByName(c.name); return `<tr><td><div class="cell-item">${ico(it?.i, c.rarity, 32)}<div><div style="font-weight:600">${esc(c.name)}</div><span class="rtag r${c.rarity}">${RAR[c.rarity]}</span></div></div></td><td>${esc(CARGO_GROUP_ES[c.group]||c.group)}</td><td class="n">${humanDur(c.openMs)}</td><td>${esc(c.bench||"No se abre")}</td><td class="n">${money(c.sell)}</td><td class="n">${money(c.arrest)}</td></tr>`; }).join("");
 }
-function bindCargo(){ $("#cargoT thead").addEventListener("click", e => { const th = e.target.closest("[data-k]"); if(!th) return; cargoSort = {k:th.dataset.k, d: cargoSort.k===th.dataset.k ? -cargoSort.d : (th.dataset.k==="name"||th.dataset.k==="group"?1:-1)}; renderCargo(); }); renderCargo(); }
+function bindCargo(){ bindRarChips("cargoRar", () => cargoRar, v => { cargoRar = v; store.set("cargoRar", v); }, renderCargo); $("#cargoT thead").addEventListener("click", e => { const th = e.target.closest("[data-k]"); if(!th) return; cargoSort = {k:th.dataset.k, d: cargoSort.k===th.dataset.k ? -cargoSort.d : (th.dataset.k==="name"||th.dataset.k==="group"?1:-1)}; renderCargo(); }); renderCargo(); }
 
 /* --- collections --- */
+let cargoRar = asRarList(store.get("cargoRar", []));
+let collRar = asRarList(store.get("collRar", []));
+const crateRar = c => D.cargo.find(x => x.name === c.reward)?.rarity || Math.max(...c.need.map(n => n.r||0));
 VIEWS.colecciones = () => {
-  const cs = D.collections.slice().sort((a,b)=>(b.rsell-b.isell)-(a.rsell-a.isell));
-  return `<div class="view-head"><div><div class="eyebrow">${cs.length} sets · Mesa de colecciones</div><h2>Colecciones</h2>
-  <p>Junta el set completo en la mesa de colecciones y se empaqueta en una caja que vale mucho más que las piezas sueltas. Ordenadas por beneficio.</p></div></div>
-  <div class="tbl-wrap"><table><thead><tr><th>Necesitas</th><th>Recompensa</th><th class="n">Piezas sueltas</th><th class="n">Caja</th><th class="n">Ganancia</th></tr></thead><tbody>
-  ${cs.map(c=>`<tr><td><div class="row">${c.need.map(n=>iref(n,n.q)).join(" ")}</div></td><td>${esc(c.reward)}</td><td class="n">${money(c.isell)}</td><td class="n">${money(c.rsell)}</td><td class="n" style="color:var(--good);font-weight:700">+${money(c.rsell-c.isell)}</td></tr>`).join("")}
-  </tbody></table></div>`;
+  const counts = {}; D.collections.forEach(c => { const r = crateRar(c); counts[r] = (counts[r]||0)+1; });
+  return `<div class="view-head"><div><div class="eyebrow">${D.collections.length} sets · Mesa de colecciones</div><h2>Colecciones</h2>
+  <p>Junta el set completo en la mesa de colecciones y se empaqueta en una caja que vale mucho más que las piezas sueltas. La calidad de la caja coincide con la de las piezas: verde (poco común), morada (épica) o naranja (legendaria). Ordenadas por ganancia.</p></div></div>
+  <div class="filters">${rarChips("collRar", Object.keys(counts).map(Number).sort(), collRar, counts)}</div>
+  <div class="tbl-wrap"><table><thead><tr><th>Necesitas</th><th>Recompensa</th><th class="n">Piezas sueltas</th><th class="n">Caja</th><th class="n">Ganancia</th></tr></thead><tbody id="collBody"></tbody></table></div>`;
 };
+function renderColl(){
+  const cs = D.collections.filter(c => rarOk(collRar, crateRar(c))).sort((a,b)=>(b.rsell-b.isell)-(a.rsell-a.isell));
+  $("#collBody").innerHTML = cs.map(c => { const r = crateRar(c); return `<tr><td><div class="row">${c.need.map(n=>iref(n,n.q)).join(" ")}</div></td><td><div style="font-weight:600">${esc(c.reward)}</div><span class="rtag r${r}">${RAR[r]}</span></td><td class="n">${money(c.isell)}</td><td class="n">${money(c.rsell)}</td><td class="n" style="color:var(--good);font-weight:700">+${money(c.rsell-c.isell)}</td></tr>`; }).join("") || `<tr><td colspan="5" class="empty">Ninguna colección de esa calidad.</td></tr>`;
+}
+function bindColl(){ bindRarChips("collRar", () => collRar, v => { collRar = v; store.set("collRar", v); }, renderColl); renderColl(); }
 
 /* --- loot --- */
 VIEWS.botin = () => {
@@ -1047,7 +1084,7 @@ VIEWS.territorio = () => {
   </tbody></table></div></div>`:""}`;
 };
 
-const BINDERS = {panel:bindPanel, objetos:bindItems, desbloqueos:bindShips, golpes:bindHeists, carga:bindCargo};
+const BINDERS = {panel:bindPanel, objetos:bindItems, desbloqueos:bindShips, golpes:bindHeists, carga:bindCargo, colecciones:bindColl};
 
 /* ---------- router ---------- */
 function route(){
