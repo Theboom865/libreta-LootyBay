@@ -266,7 +266,7 @@ textarea{resize:vertical}
       <div class="brand"><h1>Libreta de <span>Looty Bay</span></h1><small id="buildTag">ROB RUN</small></div>
       <div class="gsearch">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="gq" type="search" placeholder="Busca cualquier objeto: Drill, Keycard, Reagent…" autocomplete="off" aria-label="Buscar objeto">
+        <input id="gq" type="search" placeholder="Busca en español o inglés: taladro, Drill, llave, chaleco…" autocomplete="off" aria-label="Buscar objeto">
         <div class="gresults" id="gres" hidden></div>
       </div>
       <button class="theme-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro">◐</button>
@@ -347,7 +347,7 @@ const STAT_TR = {"Acceleration":"Aceleración","Affects":"Afecta a","After use":
 const GROUP_TR = {"Ammo":"Munición que usa","Armor":"Contra cada armadura","Bag":"Mochila","Belt":"Cinturón","Damage intervals (length → damage)":"Caída de daño (tramo → daño)","Details":"Detalles","Driving performance":"Conducción","Fits":"Se instala en","Helicopter":"Helicóptero","Spread (min–max, ×100)":"Dispersión (mín–máx, ×100)","Trunk":"Maletero","Upgrade":"Mejora"};
 const NOTE_TR = [["Contraband Workbench","Banco de contrabando"],["Convenience Store","Supermercado"],["Electronics Store","Tienda de electrónica"],["Equipment Store","Tienda de equipo"],["Gun Shop","Armería"],["Gas Station","Gasolinera"],["Police Station","Comisaría"],["Strip Club","Club"],["Laundering Desk","Mesa de blanqueo"],["Security System","Sistema de seguridad"],["Pharmacy","Farmacia"],["Cottages","Casas de campo"],["Mansion","Mansión"],["Hotels","Hoteles"],["Gallery","Galería"],["Bank","Banco"],["Lenny's Motel","Motel de Lenny"],["all players in the location","todos los jugadores del lugar"],["their entire clan","todo su clan"],["owner","solo el dueño"],["bartered","de trueque"],["health recovery","recupera vida"],["land plot","parcela"],["settlement","asentamiento"],["free of charge","gratis"],["will not drop","no se pierde al morir"],["Filling","a medio llenar"],["Full","llena"],["left","izquierda"],["right","derecha"]];
 function tNote(s){ if (!s) return ""; let o = String(s); for (const [a,b] of NOTE_TR) o = o.split(a).join(b); return o.replace(/level (\d) district/g, (m,n) => "distrito nivel " + ROMAN[n]).replace(/Level (\d)/g, "Nivel $1"); }
-const MK_TR = {"Alarm Panel":"Panel de alarma","Alcohol":"Alcohol","Alcohol, back room":"Alcohol, trastienda","Alcohol, golden room":"Alcohol, sala dorada","Antiques":"Antigüedades","Antiques, golden room":"Antigüedades, sala dorada","Arsenal pistols":"Pistolas del arsenal","Art Gallery":"Galería de arte","Cheap paintings":"Cuadros baratos","Cigars":"Puros","Cigars, back room":"Puros, trastienda","Cigars, golden room":"Puros, sala dorada","Convenience Store":"Supermercado","Drug bundle":"Fardo de droga","Electronics Store":"Tienda de electrónica","Game consoles":"Consolas","Gas Station":"Gasolinera","Grenades":"Granadas","Headphones":"Auriculares","Jewellery":"Joyas","Key room SMGs, epic":"Subfusiles épicos (sala con llave)","Key room SMGs, uncommon":"Subfusiles poco comunes (sala con llave)","Key room pistols":"Pistolas (sala con llave)","Key room shotguns, epic":"Escopetas épicas (sala con llave)","Laptops":"Portátiles","Laptops, golden room":"Portátiles, sala dorada","Medicine":"Medicinas","Necklace bust":"Busto con collar","Paintings":"Cuadros","Phone stand":"Expositor de móviles","Phones":"Móviles","Phones, golden room":"Móviles, sala dorada","Police vests":"Chalecos de policía","Police weapons":"Armas de policía","Relic weapon":"Arma reliquia","Security Camera":"Cámara de seguridad","Toaster":"Tostadora","Vests":"Chalecos","Weapon locker":"Taquilla de armas","Weapon rack":"Armero","Weapon rack, low tier":"Armero de gama baja","Weapon, uncommon":"Arma poco común"};
+const MK_TR = {"Alarm Panel":"paneles de alarma","Alcohol":"Alcohol","Alcohol, back room":"alcohol de la trastienda","Alcohol, golden room":"alcohol de la sala dorada","Antiques":"Antigüedades","Antiques, golden room":"antigüedades de la sala dorada","Arsenal pistols":"Pistolas del arsenal","Art Gallery":"Galería de arte","Cheap paintings":"Cuadros baratos","Cigars":"Puros","Cigars, back room":"puros de la trastienda","Cigars, golden room":"puros de la sala dorada","Convenience Store":"Supermercado","Drug bundle":"fardos de droga","Electronics Store":"Tienda de electrónica","Game consoles":"Consolas","Gas Station":"Gasolinera","Grenades":"Granadas","Headphones":"Auriculares","Jewellery":"Joyas","Key room SMGs, epic":"subfusiles épicos de la sala con llave","Key room SMGs, uncommon":"subfusiles poco comunes de la sala con llave","Key room pistols":"pistolas de la sala con llave","Key room shotguns, epic":"escopetas épicas de la sala con llave","Laptops":"Portátiles","Laptops, golden room":"portátiles de la sala dorada","Medicine":"Medicinas","Necklace bust":"bustos con collares","Paintings":"Cuadros","Phone stand":"expositores de móviles","Phones":"Móviles","Phones, golden room":"móviles de la sala dorada","Police vests":"Chalecos de policía","Police weapons":"Armas de policía","Relic weapon":"armas reliquia","Security Camera":"cámaras de seguridad","Toaster":"tostadoras","Vests":"Chalecos","Weapon locker":"taquillas de armas","Weapon rack":"armeros","Weapon rack, low tier":"armeros de gama baja","Weapon, uncommon":"armas poco comunes"};
 const SPOTNAME_TR = {"Alcohol & cigars":"Alcohol y puros","Art & antiques":"Arte y antigüedades","Car parts":"Recambios de coche","Cash registers":"Cajas registradoras","Drug stashes":"Alijos de droga","Electronics":"Electrónica","Gear":"Equipo","Jewellery displays":"Vitrinas de joyas","Medicine":"Medicinas","Weapons & ammo":"Armas y munición"};
 const PLACE_TR = [["Aristocrat's Mansion","Mansión del aristócrata"],["Luxury Cottage","Casa de campo de lujo"],["Cottage No.","Casa de campo n.º"],["Looty Bay Bank","Banco de Looty Bay"],["Convenience Store","Supermercado"],["Electronics Store","Tienda de electrónica"],["Equipment Store","Tienda de equipo"],["Jewelry Store","Joyería"],["Gun Shop","Armería"],["Gas Station","Gasolinera"],["Police Station","Comisaría"],["Art Gallery","Galería de arte"],["Pharmacy","Farmacia"],[": East"," (este)"],[": West"," (oeste)"],["· Center","· centro"],["· North","· norte"]];
 function tPlace(s){ let o = String(s||""); if (MK_TR[o]) return MK_TR[o]; for (const [a,b] of PLACE_TR) o = o.split(a).join(b); return o; }
@@ -693,7 +693,7 @@ VIEWS.objetos = () => {
     ${ZONE_ORDER.map(z => `<button class="chip ${itemState.zone===z?"on":""}" data-z="${z}">${esc(ZONES[z].short)}<span class="c">${zc[z]||0}</span></button>`).join("")}</div>
     ${rarChips("irar", [1,2,4,5,6], itemState.rar, rc)}
     <div class="filter-row">
-      <input id="iq" type="search" placeholder="Buscar por nombre o tipo" value="${esc(itemState.q)}" style="flex:1;min-width:180px" aria-label="Filtrar objetos">
+      <input id="iq" type="search" placeholder="Buscar en español o inglés (taladro, joya, Drill…)" value="${esc(itemState.q)}" style="flex:1;min-width:180px" aria-label="Filtrar objetos">
       <select id="icat" aria-label="Categoría"><option value="all">Todas las categorías</option>${CAT_ORDER.map(c=>`<option value="${c}" ${itemState.cat===c?"selected":""}>${CAT_ES[c]} (${cc[c]||0})</option>`).join("")}</select>
       <select id="igroup" aria-label="Agrupar">${[["zone","Agrupar por zona"],["cat","Agrupar por categoría"],["none","Sin agrupar"]].map(([v,l])=>`<option value="${v}" ${itemState.group===v?"selected":""}>${l}</option>`).join("")}</select>
       <select id="isort" aria-label="Ordenar">
@@ -719,7 +719,7 @@ function cardHTML(i){
 }
 function renderItems(){
   const q = itemState.q.toLowerCase().trim();
-  let list = D.items.filter(i => (itemState.zone==="all" || i.z===itemState.zone) && (itemState.cat==="all" || i.c===itemState.cat) && rarOk(itemState.rar, i.r) && (!q || (i.n+" "+i.t+" "+tType(i.t)+" "+tNote(i.note)).toLowerCase().includes(q)));
+  let list = D.items.filter(i => (itemState.zone==="all" || i.z===itemState.zone) && (itemState.cat==="all" || i.c===itemState.cat) && rarOk(itemState.rar, i.r) && (!q || matches(i, q)));
   const s = itemState.sort;
   const key = {cat:i=>CAT_ORDER.indexOf(i.c)*1e3 + (i.ti||0), name:i=>0, sell:i=>-(i.sell||0), buy:i=>-(i.buy||0), slot:i=>-((i.sell||0)/slotsOf(i.sz)), rar:i=>-(i.r||0), unlock:i=>(unlockCost(i) ?? 1e12)}[s];
   list.sort((a,b) => { const x=key(a), y=key(b); return x<y?-1:x>y?1:a.n.localeCompare(b.n) || (a.ti||0)-(b.ti||0); });
@@ -753,6 +753,74 @@ function whereUsed(slug){
   out.keyroom = D.keyrooms.find(k => k.s===slug) || null;
   return out;
 }
+/* ---------- where things are, in plain Spanish ---------- */
+/* Buildings grouped into families players recognise ("las dos tiendas de equipo"). */
+function bFam(name){
+  const n = String(name||"");
+  const F = [
+    [/^Equipment Store/, "eq", "las tiendas de equipo"], [/^Gun Shop/, "gun", "las armerías"], [/^Jewelry Store/, "jew", "las joyerías"],
+    [/^Pharmacy/, "pha", "las farmacias"], [/^Convenience Store/, "conv", "los supermercados"], [/^Electronics Store/, "elec", "las tiendas de electrónica"],
+    [/^Cottage No\./, "cot", "las casas de campo de Loraine Hills"], [/(Elite|Luxury) Cottage/, "lux", "la casa de campo de lujo"],
+    [/(Noble's|Aristocrat's) Mansion/, "man", "la mansión de Loraine Hills"], [/^Police Station/, "pol", "la comisaría"],
+    [/^Gas Station/, "gas", "la gasolinera"], [/^Art Gallery/, "art", "la galería de arte"], [/^Looty Bay Bank/, "bank", "el banco"],
+    [/^Grand Hotel/, "gh", "el Grand Hotel"], [/^Reef Hotel/, "reef", "el Reef Hotel"], [/^Seasons Hotel/, "sea", "el Seasons Hotel"],
+    [/^Strip Club/, "strip", "el club de striptease"], [/^Ocean Breeze/, "ocean", "el café Ocean Breeze, en el muelle"],
+    [/^Rusty Burgers/, "rusty", "la hamburguesería Rusty Burgers"]];
+  for (const [re, key, label] of F) if (re.test(n)) return {key, label};
+  return null;
+}
+/* "a, b y c" */
+const listY = arr => arr.length < 2 ? (arr[0]||"") : arr.slice(0,-1).join(", ") + " y " + arr[arr.length-1];
+/* [{name,count}] → "las tiendas de equipo (18), la comisaría (1) y …" grouped and sorted */
+function placesText(list, withCounts = true, max = 6, showRest = true){
+  const fam = new Map();
+  for (const x of list) { const f = bFam(x.name); if (!f) continue; const e = fam.get(f.key) || {label:f.label, c:0}; e.c += x.count||0; fam.set(f.key, e); }
+  const arr = [...fam.values()].sort((a,b) => b.c - a.c);
+  const parts = arr.slice(0, max).map(e => withCounts && e.c ? `${e.label} (${e.c})` : e.label);
+  const rest = arr.length - max;
+  if (rest > 0 && showRest) parts.push(`${rest} sitio${rest>1?"s":""} más con muy pocos`);
+  return listY(parts);
+}
+const SPOT_KEY = {"Gear":"gear","Weapons & ammo":"weapons","Art & antiques":"art","Electronics":"electronics","Jewellery displays":"jewellery","Car parts":"car_parts","Medicine":"medicine","Alcohol & cigars":"alcohol","Drug stashes":"drugs","Cash registers":"cash_register"};
+const SPOT_PLURAL = {gear:"los puntos de equipo", weapons:"los puntos de armas y munición", art:"los puntos de arte y antigüedades", electronics:"los puntos de electrónica", jewellery:"las vitrinas de joyas", car_parts:"las estanterías de recambios", medicine:"los armarios de medicinas", alcohol:"los puntos de alcohol y tabaco", drugs:"los alijos de droga", cash_register:"las cajas registradoras"};
+/* things you make yourself rather than find */
+const MADE = [
+  [/^harvest-package-/, "Se cosecha en la <b>mesa de cultivo</b>: cada planta da de 2 a 4 paquetes (más con un embalse en el distrito). Los temporizadores del Panel te avisan cuando está lista."],
+  [/^crystalline-powder-/, "Se saca en la <b>mesa de laboratorio</b> rompiendo Hard Crystals (tarda unos 10 segundos). La cadena completa está en la pestaña Producción."]];
+/* buildings that have this kind of loot spot, from the heist data (counts add up to the map total) */
+function spotBuildings(key){
+  const out = [];
+  for (const h of D.heists) for (const sp of h.spots) if (sp.t === key && sp.c) out.push({name:h.n, count:sp.c});
+  return out;
+}
+/* The item page's "where to get it" lines, as short readable sentences. */
+function whereLines(i, u){
+  const lines = [], g = i.get || {};
+  const made = MADE.find(([re]) => re.test(i.s));
+  if (made) lines.push(made[1]);
+  const famOf = f => ({name:f[0], count:f[2]||0});
+  if (g.f?.length) lines.push(`<b>Siempre hay</b> en ${placesText(g.f.map(famOf), g.f.some(f=>f[2]))}.`);
+  const key = i.spot && SPOT_KEY[i.spot[0]];
+  if (g.m?.length && !key) lines.push(`<b>A veces sale</b> en ${placesText(g.m.map(famOf), false)}.`);
+  /* the loot-spot line only adds something when there is no fixed spawn list */
+  if (key && !g.f?.length) {
+    const b = spotBuildings(key);
+    if (b.length) lines.push(`<b>${made ? "También aparece" : "Búscalo"}</b> en ${SPOT_PLURAL[key]}, que están en ${placesText(b)}. Hay ${i.spot[1]} en todo el mapa.`);
+  }
+  const conts = [...new Set((i.mk||[]).filter(m => !bFam(m)).map(m => tPlace(m).toLowerCase()))];
+  if (conts.length && !g.f?.length && !u.keyroom && !made) lines.push(`<b>Suele estar dentro de</b> ${listY(conts.slice(0, 6))}${conts.length > 6 ? " y otros" : ""}.`);
+  const blds = (i.mk||[]).filter(m => bFam(m));
+  if (blds.length && !key && !g.f?.length && !g.m?.length) lines.push(`<b>Se encuentra en</b> ${placesText(blds.map(n => ({name:n, count:0})), false)}.`);
+  if (u.heistLoot.length && !key && !g.f?.length && !g.m?.length && !blds.length) lines.push(`<b>Puede tocarte al robar</b> en ${placesText(u.heistLoot.map(h => ({name:h.n, count:0})), false)}.`);
+  return lines;
+}
+function buyLine(i, p){
+  const where = tr(p[0]), cond = tr(p[1]);
+  const triple = /×3/.test(p[1]);
+  const price = i.buy ? ` por <b>${money(triple ? i.buy*3 : i.buy)}</b>` : "";
+  const extra = triple ? " (solo civiles; cuesta el triple que en el portátil)" : /^Zona/.test(cond) ? ` (con la base en ${cond})` : "";
+  return `<b>Comprarlo</b> en ${/^Portátil/.test(where) ? "el portátil de tu base" : "la " + where.toLowerCase()}${price}${extra}.`;
+}
 function recipeHTML(b){
   return `<div class="recipe">${b.give.map(([s,q]) => iref({s}, q)).join(" + ")}${b.cash?` + <span class="pill gold">${money(b.cash)}</span>`:""} <span class="arrow">→</span> ${iref({s:b.get})} <span class="note" style="flex-basis:100%">${esc(b.why)}</span></div>`;
 }
@@ -766,62 +834,78 @@ function openItem(slug){
   const shipNode = D.ships.find(s => s.s === slug);
   const statRows = (i.stats||[]).map(s => `<dt>${esc(STAT_TR[s[0]]||s[0])}</dt><dd>${esc(tStatVal(s[1]))}</dd>`).join("");
   const how = [];
-  if (sh) how.push(`<li><b>Desbloqueo</b> (envío de Larry, ${esc(SHIPCAT_ES[sh.category]||sh.category)}): investigar cuesta <span class="pill gold">${money(sh.research)}</span> ${zoneBadge(zoneOfTier(shipNode?.tier))}${shipNode?.years?` <span class="pill bad">${shipNode.years} años de cárcel</span>`:""}${sh.requires?.length?`<div style="margin-top:6px" class="row"><span class="note">Antes necesitas:</span> ${sh.requires.map(r=>iref(r)).join(" ")}</div>`:""}</li>`);
-  if (g.p) how.push(...g.p.map(p => `<li><b>Comprar</b> en ${esc(tr(p[0]))} <span class="muted">· ${esc(tr(p[1]))}</span>${i.buy?` <span class="pill gold">${money(p[1]&&/×3/.test(p[1]) ? i.buy*3 : i.buy)}</span>`:""}</li>`));
-  if (u.barterGet.length) how.push(`<li><b>Trueque</b> en la puerta sospechosa del Motel de Lenny:${u.barterGet.map(recipeHTML).join("")}</li>`);
-  const placeOf = f => `${esc(tPlace(f[0]))}${f[1] && !String(f[0]).includes(f[1]) ? ` <span class="muted">(${esc(f[1])})</span>` : ""}`;
-  if (g.f) how.push(`<li><b>Siempre está en:</b> ${g.f.map(f => `${placeOf(f)}${f[2]?` ×${f[2]}`:""}`).join(", ")}</li>`);
-  if (g.m) how.push(`<li><b>Puede salir en:</b> ${g.m.map(placeOf).join(", ")}</li>`);
+  if (sh) how.push(`<li><b>Investigar su envío</b> en el portátil de tu base por <b>${money(sh.research)}</b> ${zoneBadge(zoneOfTier(shipNode?.tier))}${shipNode?.years?` <span class="pill bad">${shipNode.years.toLocaleString("es-ES")} años de cárcel</span>`:""}${sh.requires?.length?`<div style="margin-top:6px" class="row"><span class="note">Antes hay que investigar:</span> ${sh.requires.map(r=>iref(r)).join(" ")}</div>`:""}</li>`);
+  if (g.p) how.push(...g.p.map(p => `<li>${buyLine(i, p)}</li>`));
+  if (u.barterGet.length) how.push(`<li><b>Trueque</b> en la puerta del Motel de Lenny (bajo el neón SALOON). Llevas esto y te dan el objeto:${u.barterGet.map(recipeHTML).join("")}</li>`);
+  how.push(...whereLines(i, u).map(l => `<li>${l}</li>`));
   if (g.o) how.push(...g.o.filter(o => o && typeof o === "object" && o.rows).map(o => {
-    const rows = o.rows.filter(r => OROW_TR[r[0]] && !/price|tier/i.test(r[0]));
+    const act = o.rows.find(r => r[0]==="Action" || r[0]==="Filled by"), pts = o.rows.find(r => r[0]==="Points to fill");
     const its = (o.items||[]).map(ic => ICON2SLUG[ic]).filter(s => s && s !== slug);
-    return `<li><b>Se llena jugando:</b> ${rows.map(r => `${esc(OROW_TR[r[0]])}: ${esc(ACT_TR[r[1]] || r[1])}`).join(" · ")}${its.length?`<div class="row" style="margin-top:6px"><span class="note">Versión que se llena:</span> ${its.map(s=>iref({s})).join(" ")}</div>`:""}</li>`;
+    return `<li><b>Se llena jugando:</b> ${esc((ACT_TR[act?.[1]] || act?.[1] || "").replace(/\.$/,"").replace(/^./, c => c.toLowerCase()))}${pts?`, hasta sumar ${esc(pts[1])} puntos`:""}.${its.length?`<div class="row" style="margin-top:6px"><span class="note">La versión que vas llenando:</span> ${its.map(s=>iref({s})).join(" ")}</div>`:""}</li>`;
   }));
-  if (i.spot) how.push(`<li><b>Tipo de punto de botín:</b> ${esc(SPOTNAME_TR[i.spot[0]]||i.spot[0])} <span class="muted">(${i.spot[1]} en el mapa)</span></li>`);
-  if (i.mk?.length) how.push(`<li><b>Contenedores donde aparece:</b> ${i.mk.map(m => esc(tPlace(m))).join(", ")}${i.mc?` <span class="muted">(${i.mc} en el mapa)</span>`:""}</li>`);
   const fills = [];
   for (const h of D.heists) for (const gg of h.gear) for (const p of gg.barter?.parts||[]) if (p.fill && (p.s===slug || p.fill.s===slug)) fills.push(p);
-  if (fills.length) { const p = fills[0]; how.push(`<li><b>Objeto rellenable:</b> compra la versión vacía ${iref({s:p.fill.s})} ${p.fill.buy?`<span class="pill gold">${money(p.fill.buy)}</span>`:""} y llénala (${p.fill.to} puntos): <i>${esc(ACT_TR[p.fill.act] || p.fill.act)}</i></li>`); }
-  if (!how.length && i.c==="drugs" && /harvest/.test(slug)) how.push(`<li>Cosecha de plantas en la mesa de cultivo, o alijos de droga en la ciudad.</li>`);
-  if (!how.length && /crystalline-powder/.test(slug)) how.push(`<li>Mesa de laboratorio: rompe Hard Crystals (≈10 s). También en alijos de droga.</li>`);
+  if (fills.length && !g.o) { const p = fills[0]; how.push(`<li><b>Se llena jugando:</b> compra la versión vacía ${iref({s:p.fill.s})}${p.fill.buy?` por ${money(p.fill.buy)}`:""} y ${esc((ACT_TR[p.fill.act] || p.fill.act || "").replace(/\.$/,"").replace(/^./, c => c.toLowerCase()))} hasta sumar ${p.fill.to} puntos.</li>`); }
+  if (!how.length && i.c==="drugs" && /harvest/.test(slug)) how.push(`<li>Se cosecha en la mesa de cultivo. También aparece en los alijos de droga de la ciudad.</li>`);
+  if (!how.length && /crystalline-powder/.test(slug)) how.push(`<li>Se saca en la mesa de laboratorio rompiendo Hard Crystals (unos 10 segundos). También aparece en los alijos de droga.</li>`);
   const reach = i.reach && i.reach.chain?.length ? `<div class="dsec"><h4>Ruta completa de desbloqueo</h4>
-      <p class="note" style="margin:0">Envíos que hay que investigar en orden, del primero al último. Si ya tienes alguno, réstalo.</p>
+      <p class="note" style="margin:0">Son los envíos que tienes que investigar, en orden, para llegar a este. Si ya tienes alguno, réstalo del total.</p>
       <div class="stats"><div class="stat"><b>${money(i.reach.cost)}</b><span>coste total (${i.reach.steps} envíos)</span></div><div class="stat"><b>${i.reach.years||0}</b><span>años de cárcel necesarios</span></div><div class="stat"><b>${ZONES[zoneOfTier(i.reach.tier)].short}</b><span>zona mínima</span></div></div>
       <ul class="plain">${i.reach.chain.map(c => `<li class="row">${iref(c)} <span class="num muted">${money(c.cost)}</span> ${zoneBadge(zoneOfTier(c.tier))}${c.years?` <span class="pill bad">${c.years} años</span>`:""}</li>`).join("")}<li class="row">${iref(i)} <span class="num muted">${money(sh?.research ?? shipNode?.cost)}</span> ${zoneBadge(zoneOfTier(shipNode?.tier))}</li></ul></div>` : "";
   const summary = (() => {
     const p = [];
+    const spotKey = i.spot && SPOT_KEY[i.spot[0]];
+    const made = MADE.find(([re]) => re.test(i.s));
+    const mainPlace = g.f?.length ? placesText(g.f.map(f=>({name:f[0],count:f[2]||0})), false, 2, false)
+      : spotKey ? placesText(spotBuildings(spotKey), false, 2, false)
+      : g.m?.length ? placesText(g.m.map(f=>({name:f[0],count:0})), false, 2, false)
+      : placesText((i.mk||[]).map(n => ({name:n, count:0})), false, 2, false);
     if (shipNode) {
-      p.push(`Se desbloquea investigando su envío de Larry por <b>${money(shipNode.cost)}</b>${shipNode.tier ? `, con tu base en un distrito de <b>nivel ${ROMAN[shipNode.tier]}</b>${shipNode.tier<3?" o superior":""}` : ", sin requisito de zona"}${shipNode.years ? ` y <b>${shipNode.years} años de cárcel</b> acumulados` : ""}.`);
-      if (i.reach?.chain?.length) p.push(`Antes hay que desbloquear ${i.reach.chain.length} envío${i.reach.chain.length>1?"s":""} previo${i.reach.chain.length>1?"s":""}: la ruta completa cuesta ${money(i.reach.cost)}.`);
-      if (i.buy) p.push(`Una vez desbloqueado se compra en el portátil por ${money(i.buy)}.`);
-    } else if (g.p?.length) p.push(`No hace falta desbloquearlo: se compra directamente${i.buy ? ` por ${money(i.buy)} en el portátil o ${money(i.buy*3)} en tienda (solo civiles)` : ""}.`);
-    else if (u.barterGet.length) p.push(`No se compra: se consigue por trueque en el Motel de Lenny.`);
-    else if (/-full$/.test(i.s)) p.push(`Es la versión llena de un objeto rellenable: compra la vacía y llénala haciendo la acción indicada abajo.`);
-    else p.push(`No se compra ni se desbloquea: se consigue robando, abriendo carga o como botín.`);
-    if (i.sell != null) p.push(`El perista te da ${money(i.sell)}${i.st ? ` por unidad (se apila de ${i.st} en ${i.st})` : ""}.`);
+      p.push(shipNode.cost
+        ? `Para poder comprarlo tienes que investigar antes su envío en el portátil, que cuesta <b>${money(shipNode.cost)}</b>.`
+        : `Su envío viene investigado de serie, así que puedes comprarlo desde el principio.`);
+      if (shipNode.tier) p.push(`Necesitas tener la base en un distrito de <b>nivel ${ROMAN[shipNode.tier]}</b>${shipNode.tier<3?" o superior":""}.`);
+      if (shipNode.years) p.push(`También te pide <b>${shipNode.years.toLocaleString("es-ES")} años de cárcel</b> acumulados.`);
+      if (i.reach?.chain?.length) p.push(`Antes tienes que investigar ${i.reach.chain.length === 1 ? "otro envío" : `otros ${i.reach.chain.length} envíos`}; todo el camino cuesta ${money(i.reach.cost)}.`);
+      if (i.buy) p.push(`Después lo compras en el portátil por ${money(i.buy)}.`);
+    } else if (g.p?.length) p.push(`No hay que investigar nada: se compra directamente${i.buy ? ` en el portátil por ${money(i.buy)}` : ""}.`);
+    else if (u.barterGet.length) p.push(`No se vende en ninguna tienda: se consigue con un trueque en el Motel de Lenny.`);
+    else if (/-full$/.test(i.s)) p.push(`Es la versión llena. Compras la vacía y la vas llenando mientras juegas; abajo te explico cómo.`);
+    else if (made) p.push(`No se compra: lo produces tú.`);
+    else if (mainPlace) p.push(`No se puede comprar: hay que robarlo. Donde más sale es en ${mainPlace}.`);
+    else if (cargo.length) p.push(`No se puede comprar: es carga que se consigue en golpes o entregas.`);
+    else p.push(`No se puede comprar. No tiene un sitio fijo: sale al azar como botín o dentro de cajas de carga.`);
+    if (i.sell != null) p.push(`El perista te paga ${money(i.sell)} por cada uno${i.st > 1 ? ` y se apilan de ${i.st} en ${i.st}` : ""}.`);
     return p.join(" ");
   })();
   const html = `<div class="dhead"><div style="min-width:0"><div class="rtag r${i.r||0}">${RAR[i.r||0]}</div><h2>${esc(i.n)}${/-full$/.test(i.s)?" (llena)":""}${i.ti?` <span class="pill">Mk${i.ti}</span>`:""}</h2><div class="muted">${esc(tType(i.t))} · ${esc(CAT_ES[i.c]||i.c)}${i.note?` · ${esc(tNote(i.note))}`:""}</div></div><button class="btn sm" id="dClose" aria-label="Cerrar">✕</button></div>
     <div class="dhero r${i.r||0}">${bigImg(i.i)}</div>
     <div class="quickfacts">${zoneBadge(i.z)}${shipNode?`<span class="pill gold">Desbloqueo ${money(shipNode.cost)}</span>`:""}${i.buy?`<span class="pill">Compra ${money(i.buy)}</span>`:""}${i.sell!=null?`<span class="pill">Venta ${money(i.sell)}</span>`:""}${shipNode?.years?`<span class="pill bad">${shipNode.years} años de cárcel</span>`:""}</div>
     <p style="margin:12px 0 0">${summary}</p>
-    ${i.tx?`<p class="desc note" style="margin-top:8px" lang="en"><span style="font-style:normal;font-weight:600">Texto del juego:</span> <i>${esc(i.tx)}</i></p>`:""}
+    <div class="dsec"><h4>Cómo conseguirlo</h4>${how.length?`<ul class="src">${how.join("")}</ul>`:`<p class="note">No tenemos un sitio concreto para este objeto. Suele salir al azar en tiendas y casas, o dentro de cajas de carga.</p>`}</div>
     <div class="dsec"><div class="stats">
-      <div class="stat"><b>${esc(i.sz||"—")}</b><span>casillas que ocupa${i.st?` · se apila de ${i.st}`:""}</span></div>
-      ${i.val?`<div class="stat"><b>${money(i.val.perSlot)}</b><span>por casilla · #${i.val.rank} de ${i.val.of}</span></div>`:""}
+      <div class="stat"><b>${esc(i.sz||"—")}</b><span>casillas en el inventario${i.st > 1 ? ` · se apilan de ${i.st} en ${i.st}` : ""}</span></div>
+      ${i.val?`<div class="stat"><b>${money(i.val.perSlot)}</b><span>por casilla (el ${i.val.rank}.º que más da de ${i.val.of})</span></div>`:""}
     </div></div>
-    <div class="dsec"><h4>Cómo conseguirlo</h4>${how.length?`<ul class="src">${how.join("")}</ul>`:`<p class="note">No hay una fuente conocida: suele salir como botín aleatorio en tiendas y casas, o del contenido de cajas de carga.</p>`}</div>
     ${reach}
     ${u.keyroom && u.keyroom.room ? `<div class="dsec"><h4>Qué abre</h4><p>${esc(tWhy(u.keyroom.room))}${u.keyroom.safes ? " " + safesTxt(u.keyroom.safes) + "." : ""}</p></div>`:""}
     ${u.heistGear.length?`<div class="dsec"><h4>Necesario en golpes</h4><div class="row">${u.heistGear.map(h=>`<a class="chip" href="#golpes" data-heist="${esc(h.s)}">${esc(tPlace(h.n))}</a>`).join("")}</div>${(() => { const w = [...new Set(u.heistGear.flatMap(h => h.gear.filter(g=>g.s===slug&&g.why).map(g=>tWhy(g.why))))]; return w.length && !(u.keyroom && u.keyroom.room) ? w.map(t=>`<p class="note" style="margin:0">${esc(t)}</p>`).join("") : ""; })()}</div>`:""}
     ${u.barterGive.length?`<div class="dsec"><h4>Se usa en trueques</h4>${u.barterGive.map(recipeHTML).join("")}</div>`:""}
-    ${u.coll.length?`<div class="dsec"><h4>Forma parte de colecciones</h4>${u.coll.map(c=>`<div class="recipe">${c.need.map(n=>iref(n,n.q)).join(" ")} <span class="arrow">→</span> <b>${esc(c.reward)}</b> <span class="pill gold">${money(c.rsell)}</span></div>`).join("")}</div>`:""}
+    ${u.coll.length?`<div class="dsec"><h4>Sirve para una colección</h4><p class="note" style="margin:0">Junta estas piezas en la mesa de colecciones y te dan una caja que vale mucho más.</p>${u.coll.map(c=>`<div class="recipe">${c.need.map(n=>iref(n,n.q)).join(" ")} <span class="arrow">→</span> <b>${esc(c.reward)}</b> <span class="pill gold">${money(c.rsell)}</span></div>`).join("")}</div>`:""}
     ${(i.used?.length || i.bld?.length)?`<div class="dsec"><h4>Dónde se usa</h4><div class="row">${(i.used||[]).map(x => typeof x==="string" ? `<span class="chip">${esc(x)}</span>` : (x.s||x.slug) ? iref({s:x.s||x.slug,n:x.n||x.name,i:x.i||x.icon,r:x.r||x.rarity}) : `<span class="chip">${esc(tPlace(x.building||x.name||x.n||""))}${x.safes?` · ${safesTxt(x.safes).replace(" dentro","")}`:""}</span>`).join("")}${(i.used?.length?[]:i.bld||[]).map(b=>`<span class="chip">${esc(tPlace(b.name||b))}</span>`).join("")}</div></div>`:""}
-    ${u.heistLoot.length?`<div class="dsec"><h4>Botín posible en</h4><div class="row">${u.heistLoot.map(h=>`<a class="chip" href="#golpes" data-heist="${esc(h.s)}">${esc(tPlace(h.n))}</a>`).join("")}</div></div>`:""}
+    ${u.heistLoot.length?`<div class="dsec"><h4>Golpes donde puede salir</h4><div class="row">${u.heistLoot.map(h=>`<a class="chip" href="#golpes" data-heist="${esc(h.s)}">${esc(tPlace(h.n))}</a>`).join("")}</div></div>`:""}
     ${cargo.length?`<div class="dsec"><h4>Como carga</h4><ul class="plain">${cargo.map(c=>`<li><span class="rtag r${c.rarity}">${RAR[c.rarity]}</span> abrir ${humanDur(c.openMs)}${c.bench?` en ${esc(c.bench)}`:""} · venta ${money(c.sell)} · si te arrestan ${money(c.arrest)}</li>`).join("")}</ul></div>`:""}
     ${statRows?`<div class="dsec"><h4>Estadísticas</h4><dl class="kv">${statRows}</dl></div>`:""}
     ${(i.grp||[]).filter(g=>g.rows.length||g.items.length).map(gr=>`<div class="dsec"><h4>${esc(GROUP_TR[gr.t]||gr.t)}</h4>${gr.items.length?`<div class="row">${gr.items.map(x=>iref(x)).join(" ")}</div>`:""}${gr.rows.length?`<dl class="kv">${gr.rows.map(r=>`<dt>${esc(STAT_TR[r[0]]||tPlace(r[0]))}</dt><dd>${esc(tStatVal(r[1]))}</dd>`).join("")}</dl>`:""}</div>`).join("")}
-    ${i.var?.length?`<div class="dsec"><h4>Otras versiones</h4><ul class="plain">${i.var.filter(s=>BY[s]).map(s=>`<li class="row">${iref({s})}<span class="note">${esc(tNote(BY[s].note)||RAR[BY[s].r||0])}${BY[s].sell!=null?" · "+money(BY[s].sell):""}</span></li>`).join("")}</ul></div>`:""}`;
+    ${(() => {
+      const vs = (i.var||[]).filter(s => BY[s]); if (!vs.length) return "";
+      const base = n => n.replace(/\s+Mk\d+$/,"").trim();
+      const same = vs.every(s => base(BY[s].n) === base(i.n));
+      const title = same ? "Otras versiones" : "Objetos del mismo tipo";
+      const sub = same ? "" : `<p class="note" style="margin:0">No son versiones de este objeto: son de la misma familia${i.spot ? " y salen en los mismos sitios" : ""}.</p>`;
+      return `<div class="dsec"><h4>${title}</h4>${sub}<ul class="plain">${vs.map(s=>`<li class="row">${iref({s})}<span class="note">${esc(tNote(BY[s].note)||RAR[BY[s].r||0])}${BY[s].sell!=null?" · se vende por "+money(BY[s].sell):""}</span></li>`).join("")}</ul></div>`;
+    })()}
+    ${i.tx?`<div class="dsec"><h4>Descripción del juego</h4><p class="desc note" lang="en" style="margin:0"><i>${esc(i.tx)}</i> <span style="font-style:normal">(en inglés, tal cual sale en el juego)</span></p></div>`:""}`;
   const scrim = document.createElement("div"); scrim.className = "scrim"; scrim.id = "scrim";
   const dr = document.createElement("aside"); dr.className = "drawer"; dr.id = "drawer"; dr.setAttribute("role","dialog"); dr.setAttribute("aria-label", i.n);
   dr.innerHTML = html;
@@ -1105,13 +1189,28 @@ function route(){
 let curView = null;
 window.addEventListener("hashchange", route);
 
+/* ---------- search in English and Spanish ----------
+   Item names stay as in the game; this word list only feeds the search, so
+   "taladro", "cronógrafo" or "chaleco" find Drill, Ballistic Chronograph, Body Armor. */
+const ES_WORDS = {action:"acción",additional:"adicional",affordable:"barato económico",aid:"auxilios botiquín",air:"aire",alarm:"alarma",alcohol:"alcohol bebida",amber:"ámbar",amethyst:"amatista",ammo:"munición balas",ampule:"ampolla",antiques:"antigüedades",armor:"armadura chaleco",assault:"asalto",badge:"placa insignia",bag:"bolsa mochila",bags:"bolsas",ballistic:"balístico",ballistics:"balística",banknote:"billetes",bar:"lingote barra",basic:"básico",bench:"banco",binoculars:"prismáticos",black:"negro",blood:"sangre",bobblehead:"muñeco cabezón",body:"corporal chaleco",bolt:"cizalla",book:"libro",bottle:"botella",box:"caja",brake:"freno",breeze:"brisa",brick:"ladrillo",broken:"roto",bull:"toro",cabinet:"armario vitrina",camera:"cámara",camping:"camping",candy:"caramelos golosinas",captain:"capitán",car:"coche",carabiner:"mosquetón",card:"tarjeta carta",cargo:"carga",case:"estuche",cash:"dinero efectivo",cat:"gato",charm:"colgante",cheap:"barato",chemical:"químico",chewing:"mascar",chips:"fichas",chronicles:"crónicas",chronograph:"cronógrafo",cigarettes:"cigarrillos tabaco",cigars:"puros tabaco",cleaning:"limpieza",clipper:"mechero",code:"código",collectible:"coleccionable",collection:"colección",comic:"cómic tebeo",compass:"brújula",compressor:"compresor",computer:"ordenador",concrete:"hormigón",condoms:"condones preservativos",console:"consola videoconsola",contraband:"contrabando",controller:"mando",converter:"convertidor",copper:"cobre",cosmetic:"cosmético",costume:"bisutería",counter:"contadora",crystalline:"cristalino cristal",cutter:"cortador",dashcam:"cámara salpicadero",deck:"baraja cartas",decoder:"decodificador",deity:"deidad",dental:"dental",deposit:"depósito",diamond:"diamante",dice:"dados",disc:"disco",drill:"taladro",drone:"dron",drug:"droga",earrings:"pendientes",egg:"huevo",electronic:"electrónico",electronics:"electrónica",emblem:"emblema",emerald:"esmeralda",engine:"motor",evaporator:"evaporador",eviction:"desahucio",evidence:"pruebas",exotic:"exótico",fan:"ventilador",farm:"granja",fence:"valla",field:"campaña",figure:"figura",figurine:"figurita",fine:"fino",first:"primeros",flash:"cegadora aturdidora",flashlight:"linterna",flip:"plegable",fluffy:"peludas",frag:"fragmentación",fragile:"frágil",freezer:"congelador",freshener:"ambientador",fuse:"fusible",garage:"garaje",gas:"gas",glass:"cristal vidrio",glucometer:"glucómetro",gold:"oro",golden:"dorado oro",graphics:"gráfica",grease:"grasa",grenade:"granada",grow:"cultivo",gum:"chicle",gun:"arma",gunpowder:"pólvora",gyroscope:"giroscopio",hacking:"hackeo",hairdryer:"secador",handcuffs:"esposas",hanging:"colgantes",harvest:"cosecha",head:"cabeza",headlight:"faro",headphones:"auriculares cascos",heavy:"pesado",helipad:"helipuerto",high:"alto alta",performance:"rendimiento",precision:"precisión",house:"casa",id:"identificación carné",illegal:"ilegal",imager:"cámara",improved:"mejorado",industrial:"industrial",injector:"inyector jeringa",jack:"gato",jammer:"inhibidor",jewelry:"joyería joyas",key:"llave",keycard:"tarjeta llave",keychain:"llavero",keys:"llaves",king:"rey",knife:"cuchillo navaja",lab:"laboratorio",label:"etiquetas",laboratory:"laboratorio",lamp:"lámpara",land:"terreno parcela",laptop:"portátil ordenador",large:"grande",laser:"láser",launcher:"lanzagranadas",leaves:"hojas",lieutenant:"teniente",lift:"elevador",light:"ligero",lighter:"mechero encendedor",liquid:"líquido",lockpick:"ganzúa",locksmith:"cerrajero",loose:"sueltas",lost:"perdida",loupes:"lupas",lucky:"suerte",magazine:"revista",maiden:"doncella",mansion:"mansión",master:"maestra",medications:"medicamentos medicinas",medicinal:"medicinal",medicine:"medicina",medium:"mediano",mesh:"malla",metal:"metal",microscope:"microscopio",mini:"mini",modern:"moderno",monitor:"tensiómetro",motors:"motores",multitool:"multiherramienta",necklace:"collar",nightstand:"mesilla",old:"viejo",ophthalmoscope:"oftalmoscopio",package:"paquete",painkillers:"analgésicos pastillas",painting:"cuadro pintura",parts:"piezas recambios",perfume:"perfume",phone:"teléfono móvil",pirate:"pirata",pistol:"pistola",pitcher:"jarra",plasma:"plasma",plate:"placa",platinum:"platino",plot:"parcela",plugs:"bujías",plush:"peluche",pocket:"bolsillo",poker:"póker",police:"policía",portable:"portátil",pouch:"riñonera bolsa",powder:"polvo",powerful:"potente",pressure:"presión tensiómetro",printer:"impresora",professional:"profesional",pump:"bomba",quality:"calidad",racer:"carreras",racing:"carreras",rack:"estantería cremallera",radio:"radio walkie",rangefinder:"telémetro",rare:"rara",ration:"ración comida",reactor:"reactor",refined:"refinada",refrigerant:"refrigerante",reinforced:"reforzado",reserve:"reserva",rifle:"fusil rifle",ring:"anillo",room:"sala habitación",rotor:"disco freno",ruby:"rubí",safe:"caja fuerte",saw:"sierra",scales:"báscula balanza",security:"seguridad",sensor:"sensor",sergeant:"sargento",set:"juego",settlement:"asentamiento",sheet:"hoja",shotgun:"escopeta",small:"pequeño",smartphone:"móvil teléfono",smg:"subfusil",smoke:"humo",spacious:"amplio",spark:"bujías",special:"especial",sports:"deportiva",standard:"estándar",statue:"estatua",steel:"acero",steering:"dirección",stereo:"radio equipo música",stone:"piedra",stove:"hornillo",sugar:"azúcar",supplements:"suplementos",synthetic:"sintética",system:"sistema",table:"mesa",tablet:"tableta",tactical:"táctico",thermal:"térmica",thermometer:"termómetro",title:"escritura título",toaster:"tostadora",tool:"herramienta",tools:"herramientas",topaz:"topacio",totem:"tótem",trailer:"remolque",trash:"basura",trunk:"maletero",turbo:"turbo",unique:"única",vaccine:"vacuna",van:"furgoneta",vial:"vial frasco",vise:"tornillo banco",vitamin:"vitamina",wallet:"cartera",warehouse:"almacén",watch:"reloj",water:"agua",weapon:"arma",wheel:"volante",wine:"vino",with:"con",wooden:"madera",workbench:"banco de trabajo",workshop:"taller",yacht:"yate",uv:"ultravioleta",usb:"pendrive"};
+const fold = s => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function searchText(i){
+  if (i._q) return i._q;
+  const es = (i.n.match(/[A-Za-z]+/g) || []).map(w => ES_WORDS[w.toLowerCase()] || "").join(" ");
+  i._q = fold([i.n, es, i.t, tType(i.t), CAT_ES[i.c], tNote(i.note), RAR[i.r||0], ZONES[i.z]?.t, i.ti ? "mk" + i.ti : ""].join(" "));
+  return i._q;
+}
+/* every word typed must appear (in either language) */
+const matches = (i, q) => { const words = fold(q).split(/\s+/).filter(Boolean); const t = searchText(i); return words.every(w => t.includes(w)); };
+
 /* ---------- global search ---------- */
 function bindSearch(){
   const inp = $("#gq"), box = $("#gres"); let sel = 0, res = [];
   const draw = () => {
-    const q = inp.value.toLowerCase().trim();
+    const q = inp.value.trim();
     if (!q) { box.hidden = true; return; }
-    res = D.items.filter(i => i.n.toLowerCase().includes(q) || i.t.toLowerCase().includes(q)).sort((a,b)=> (a.n.toLowerCase().startsWith(q)?0:1)-(b.n.toLowerCase().startsWith(q)?0:1) || a.n.localeCompare(b.n)).slice(0,12);
+    const fq = fold(q);
+    res = D.items.filter(i => matches(i, q)).sort((a,b)=> (fold(a.n).startsWith(fq)?0:1)-(fold(b.n).startsWith(fq)?0:1) || a.n.localeCompare(b.n)).slice(0,12);
     sel = 0;
     box.innerHTML = res.length ? res.map((i,k)=>`<button class="${k===0?"sel":""}" data-gs="${esc(i.s)}">${ico(i.i,i.r,32)}<span style="flex:1;min-width:0"><b>${esc(i.n)}</b>${i.ti?` Mk${i.ti}`:""}<br><span class="note">${esc(tType(i.t))} · ${RAR[i.r||0]} · ${ZONES[i.z].short}</span></span><span class="num note">${money(i.sell)}</span></button>`).join("") : `<div style="padding:10px" class="note">Sin resultados</div>`;
     box.hidden = false;
