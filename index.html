@@ -166,6 +166,7 @@ th.sort:hover{color:var(--fg)}
 tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cell-item{display:flex;align-items:center;gap:8px;min-width:180px}
+.cargo-name{min-width:170px;padding-left:10px;border-left:4px solid var(--rc)}
 .cell-item button{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
 .cell-item button:hover{color:var(--accent)}
 
@@ -233,6 +234,98 @@ ul.plain li{list-style:none}
 .sprice{text-align:right;display:grid;gap:2px;justify-items:end}
 .prog{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--good)}
+
+/* unlocks: list on the left, calculator on the right */
+.unl{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start}
+.unl-main{display:grid;gap:16px;min-width:0}
+.usum{display:grid;gap:10px}
+.usum-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ubar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.ubar i{display:block;height:100%;background:var(--good);border-radius:99px}
+.usum-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.usum-nums b{display:block;font-size:1.25rem}
+.usum-nums span{font-size:.78rem;color:var(--muted)}
+.utools{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.unl>*,.unl-main>*,.utools>*,.utools-row>*,.ugroups>*,.ugroup>*{min-width:0}
+.utools-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.utools select,.uq{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.uq{width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:2px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{border:0;background:none;border-radius:7px;padding:5px 10px;font-size:.84rem;cursor:pointer;white-space:nowrap;color:var(--muted);font-weight:600}
+.seg button:hover{color:var(--fg)}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.seg .c{font-family:var(--f-mono);font-size:.72rem;opacity:.7;margin-left:4px}
+.ugroups{display:grid;gap:22px}
+.ugroup{display:grid;gap:10px}
+.ugroup-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.ugroup-head h3{font-size:1.35rem}
+.ugroup-meta{display:flex;align-items:center;gap:8px;flex:1;min-width:200px;font-size:.82rem}
+.mini{width:90px;height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;flex:none}
+.mini i{display:block;height:100%;background:var(--good)}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+.ucard{display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ucard.avail{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.ucard.done{background:color-mix(in srgb,var(--good) 7%,var(--surface));border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
+.ucard.inplan{box-shadow:0 0 0 2px var(--accent)}
+.uc-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.uc-id{min-width:0}
+.uc-name{display:block;font-weight:700;line-height:1.2;background:none;border:0;padding:0;text-align:left;cursor:pointer;max-width:100%}
+.uc-name:hover{color:var(--accent)}
+.uc-sub{font-size:.76rem;color:var(--muted)}
+.ust{justify-self:start;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ust.gold{color:var(--accent)}.ust.good{color:var(--good)}.ust.bad{color:var(--bad)}
+.uc-req{font-size:.8rem;color:var(--muted);line-height:1.35}
+.uc-req b{color:var(--fg);font-weight:600}
+.uc-money{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.uc-money div{background:var(--surface2);border-radius:8px;padding:6px 8px;display:grid;min-width:0}
+.uc-money span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.uc-money b{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uc-tags{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.uc-act{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:7px 6px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.tg:hover{border-color:var(--muted)}
+.tg.have[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.tg.plan[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* calculator */
+.calc{position:sticky;top:118px;max-height:calc(100vh - 134px);overflow-y:auto;display:grid;gap:12px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.calc h3{margin:0}
+.calc-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.calc-empty{margin:0}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"ic nm pr x" "ic q q x";gap:2px 8px;align-items:center;padding:6px;border-radius:8px;background:var(--surface2)}
+.crow .cic{grid-area:ic;display:flex}.crow .cnm{grid-area:nm}.crow .cpr{grid-area:pr;font-weight:700}.crow .cqty{grid-area:q}.crow .crm{grid-area:x}
+.crow-id{min-width:0}
+.crow .uc-name{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .num{font-size:.84rem;white-space:nowrap}
+.cqty{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--muted);white-space:nowrap}
+.cqty input{width:48px;padding:1px 4px;border-radius:5px;border:1px solid var(--line);background:var(--surface);font-family:var(--f-mono);font-size:.8rem}
+.crm{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px;font-size:.9rem}
+.crm:hover{color:var(--bad)}
+.cneed{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.86rem;counter-reset:n}
+.cneed li{display:flex;gap:8px;align-items:baseline}
+.cneed li::before{counter-increment:n;content:counter(n) ".";font-family:var(--f-mono);font-size:.76rem;color:var(--muted);min-width:20px}
+.cneed li>span:first-of-type{flex:1;min-width:0}
+.cneed .num{font-size:.84rem;white-space:nowrap}
+.ctot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.ctot dt{color:var(--muted)}
+.ctot dd{margin:0;text-align:right;white-space:nowrap}
+.ctot .big{font-weight:800;color:var(--fg);font-size:1.05rem}
+.ctot dd.big{color:var(--accent);font-size:1.2rem}
+.creq{font-size:.84rem;color:var(--muted)}
+.call{display:grid;gap:8px;padding-top:12px;border-top:2px dashed var(--line)}
+.czones summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(--muted)}
+.ztab{margin-top:6px;font-size:.84rem}
+.ztab th,.ztab td{padding:5px 6px}
+.calc-fab{display:none}
+@media (max-width:980px){
+  .unl{grid-template-columns:minmax(0,1fr)}
+  .calc{position:static;max-height:none;order:-1}
+  .calc-fab:not([hidden]){display:inline-flex;position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30;box-shadow:var(--shadow);border-radius:99px;padding:10px 16px}
+}
+@media (max-width:520px){
+  .ugrid{grid-template-columns:minmax(0,1fr)}
+  .utools select{flex:1 1 140px;min-width:0}
+}
 
 /* heists */
 .heist{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
@@ -894,7 +987,7 @@ function openItem(slug){
     ${u.coll.length?`<div class="dsec"><h4>Sirve para una colección</h4><p class="note" style="margin:0">Junta estas piezas en la mesa de colecciones y te dan una caja que vale mucho más.</p>${u.coll.map(c=>`<div class="recipe">${c.need.map(n=>iref(n,n.q)).join(" ")} <span class="arrow">→</span> <b>${esc(c.reward)}</b> <span class="pill gold">${money(c.rsell)}</span></div>`).join("")}</div>`:""}
     ${(i.used?.length || i.bld?.length)?`<div class="dsec"><h4>Dónde se usa</h4><div class="row">${(i.used||[]).map(x => typeof x==="string" ? `<span class="chip">${esc(x)}</span>` : (x.s||x.slug) ? iref({s:x.s||x.slug,n:x.n||x.name,i:x.i||x.icon,r:x.r||x.rarity}) : `<span class="chip">${esc(tPlace(x.building||x.name||x.n||""))}${x.safes?` · ${safesTxt(x.safes).replace(" dentro","")}`:""}</span>`).join("")}${(i.used?.length?[]:i.bld||[]).map(b=>`<span class="chip">${esc(tPlace(b.name||b))}</span>`).join("")}</div></div>`:""}
     ${u.heistLoot.length?`<div class="dsec"><h4>Golpes donde puede salir</h4><div class="row">${u.heistLoot.map(h=>`<a class="chip" href="#golpes" data-heist="${esc(h.s)}">${esc(tPlace(h.n))}</a>`).join("")}</div></div>`:""}
-    ${cargo.length?`<div class="dsec"><h4>Como carga</h4><ul class="plain">${cargo.map(c=>`<li><span class="rtag r${c.rarity}">${RAR[c.rarity]}</span> abrir ${humanDur(c.openMs)}${c.bench?` en ${esc(c.bench)}`:""} · venta ${money(c.sell)} · si te arrestan ${money(c.arrest)}</li>`).join("")}</ul></div>`:""}
+    ${cargo.length?`<div class="dsec"><h4>Como carga</h4><ul class="plain">${cargo.map(c=>`<li><span class="rtag r${c.rarity}">${RAR[c.rarity]}</span> ${c.bench?`se abre en: ${esc(BENCH_ES[c.bench]||c.bench)} (tarda ${humanDur(c.openMs)})`:"no se abre, se vende tal cual"} · venta ${money(c.sell)} · si te arrestan ${money(c.arrest)}</li>`).join("")}</ul></div>`:""}
     ${statRows?`<div class="dsec"><h4>Estadísticas</h4><dl class="kv">${statRows}</dl></div>`:""}
     ${(i.grp||[]).filter(g=>g.rows.length||g.items.length).map(gr=>`<div class="dsec"><h4>${esc(GROUP_TR[gr.t]||gr.t)}</h4>${gr.items.length?`<div class="row">${gr.items.map(x=>iref(x)).join(" ")}</div>`:""}${gr.rows.length?`<dl class="kv">${gr.rows.map(r=>`<dt>${esc(STAT_TR[r[0]]||tPlace(r[0]))}</dt><dd>${esc(tStatVal(r[1]))}</dd>`).join("")}</dl>`:""}</div>`).join("")}
     ${(() => {
@@ -930,77 +1023,196 @@ document.addEventListener("click", e => {
 });
 let pendingHeist = null;
 
-/* --- shipments --- */
-let shipState = Object.assign({cat:"all", show:"all", zone:"all", group:"cat"}, store.get("shipState", {}));
-VIEWS.desbloqueos = () => {
-  const cats = [...new Set(D.ships.map(s => s.cat))];
-  const zc = {}; D.ships.forEach(s => { const z = zoneOfTier(s.tier); zc[z] = (zc[z]||0)+1; });
-  return `<div class="view-head"><div><div class="eyebrow">Envíos de Larry · ${D.ships.length} desbloqueos</div><h2>Precios de desbloqueo</h2>
-  <p>Cada envío se investiga una vez en el portátil de tu base y desde entonces puedes comprar ese objeto. Marca los que ya tienes: se marcan solos los previos y verás cuáles puedes investigar ahora y cuánto te falta.</p></div>
-  <button class="btn sm" id="shipReset">Desmarcar todo</button></div>
-  <div class="stats" id="shipStats"></div>
-  <div class="filters">
-    <div class="chips" id="shipZones"><button class="chip ${shipState.zone==="all"?"on":""}" data-z="all">Todas las zonas</button>${["z0","z1","z2","z3"].map(z=>`<button class="chip ${shipState.zone===z?"on":""}" data-z="${z}">${esc(ZONES[z].short)}<span class="c">${zc[z]||0}</span></button>`).join("")}</div>
-    <div class="chips" id="shipShow">${[["all","Todos"],["avail","Puedo investigar ya"],["todo","Me faltan"],["done","Ya los tengo"],["jail","Piden años de cárcel"]].map(([v,l])=>`<button class="chip ${shipState.show===v?"on":""}" data-s="${v}">${l}</button>`).join("")}</div>
-    <div class="filter-row">
-      <select id="shipCat" aria-label="Categoría"><option value="all">Todas las categorías</option>${cats.map(c=>`<option value="${esc(c)}" ${shipState.cat===c?"selected":""}>${esc(SHIPCAT_ES[c]||c)}</option>`).join("")}</select>
-      <select id="myZone" aria-label="Zona de tu base"><option value="0">Mi base: sin indicar</option>${[1,2,3].map(z=>`<option value="${z}" ${store.get("myZone",0)==z?"selected":""}>Mi base está en Zona ${ROMAN[z]}</option>`).join("")}</select>
-      <select id="shipGroup" aria-label="Agrupar"><option value="cat" ${shipState.group==="cat"?"selected":""}>Agrupar por categoría</option><option value="zone" ${shipState.group==="zone"?"selected":""}>Agrupar por zona</option></select>
-    </div>
-  </div>
-  <div class="ship-cats" id="shipList"></div>`;
-};
-function renderShips(){
+/* --- shipments (unlocks) + cost calculator --- */
+let shipState = Object.assign({cat:"all", show:"all", zone:"all", group:"cat", q:""}, store.get("shipState", {}));
+/* calculator: chosen unlocks and how many of each you want to buy */
+let calc = Object.assign({sel:[], qty:{}}, store.get("calc", {}));
+const saveCalc = () => store.set("calc", calc);
+let SHIP_ID = null;
+const shipById = () => SHIP_ID || (SHIP_ID = Object.fromEntries(D.ships.map(s => [s.id, s])));
+const sumBy = (list, f) => list.reduce((a, x) => a + (f(x) || 0), 0);
+function shipCtx(){
   const done = new Set(store.get("ships", []));
-  const byId = Object.fromEntries(D.ships.map(s=>[s.id,s]));
   const myZone = +store.get("myZone", 0);
   const zoneOk = s => !myZone || (s.tier||0) <= myZone;
   const avail = s => !done.has(s.id) && s.req.every(r => done.has(r)) && zoneOk(s);
-  const total = D.ships.reduce((a,s)=>a+s.cost,0);
-  const spent = D.ships.filter(s=>done.has(s.id)).reduce((a,s)=>a+s.cost,0);
+  return {done, byId: shipById(), myZone, zoneOk, avail};
+}
+VIEWS.desbloqueos = () => {
+  const cats = [...new Set(D.ships.map(s => s.cat))];
+  const zc = {}; D.ships.forEach(s => { const z = zoneOfTier(s.tier); zc[z] = (zc[z]||0)+1; });
+  const seg = (id, key, opts) => `<div class="seg" id="${id}" role="group">${opts.map(([v,l,c]) => `<button type="button" data-v="${v}" class="${shipState[key]===v?"on":""}" aria-pressed="${shipState[key]===v}">${l}${c!=null?`<span class="c">${c}</span>`:""}</button>`).join("")}</div>`;
+  return `<div class="view-head"><div><div class="eyebrow">Envíos de Larry · ${D.ships.length} desbloqueos</div><h2>Desbloqueos</h2>
+  <p>Cada envío se investiga una vez en el portátil de tu base y desde entonces puedes comprar ese objeto. Pulsa <b>Lo tengo</b> en lo que ya hayas investigado y <b>+ Calcular</b> en lo que quieras conseguir: la calculadora te dice cuánto te cuesta, contando los envíos previos que te falten.</p></div></div>
+  <div class="unl">
+    <div class="unl-main">
+      <div class="panel usum" id="shipStats"></div>
+      <div class="utools">
+        <input type="search" id="shipQ" class="uq" placeholder="Buscar desbloqueo (español o inglés)" value="${esc(shipState.q||"")}" aria-label="Buscar desbloqueo">
+        <div class="utools-row">
+          ${seg("shipShow","show",[["all","Todos"],["avail","Puedo ya"],["todo","Me faltan"],["done","Los tengo"],["plan","En el cálculo"]])}
+          ${seg("shipZones","zone",[["all","Todas las zonas"], ...["z0","z1","z2","z3"].map(z => [z, ZONES[z].short, zc[z]||0])])}
+        </div>
+        <div class="utools-row">
+          <select id="shipCat" aria-label="Categoría"><option value="all">Todas las categorías</option>${cats.map(c=>`<option value="${esc(c)}" ${shipState.cat===c?"selected":""}>${esc(SHIPCAT_ES[c]||c)}</option>`).join("")}</select>
+          <select id="myZone" aria-label="Zona de tu base"><option value="0">Mi base: sin indicar</option>${[1,2,3].map(z=>`<option value="${z}" ${store.get("myZone",0)==z?"selected":""}>Mi base está en Zona ${ROMAN[z]}</option>`).join("")}</select>
+          <select id="shipGroup" aria-label="Agrupar"><option value="cat" ${shipState.group==="cat"?"selected":""}>Agrupar por categoría</option><option value="zone" ${shipState.group==="zone"?"selected":""}>Agrupar por zona</option></select>
+          <button class="btn sm ghost" id="shipReset">Desmarcar lo que tengo</button>
+        </div>
+      </div>
+      <div class="ugroups" id="shipList"></div>
+    </div>
+    <aside class="panel calc" id="calc" aria-label="Calculadora de desbloqueos"></aside>
+  </div>
+  <button class="btn primary calc-fab" id="calcFab" hidden></button>`;
+};
+function renderShips(){
+  const {done, byId, zoneOk, avail} = shipCtx();
+  const plan = new Set(calc.sel);
+  const total = sumBy(D.ships, s => s.cost), spent = sumBy(D.ships.filter(s => done.has(s.id)), s => s.cost);
   const av = D.ships.filter(avail);
-  $("#shipStats").innerHTML = `<div class="stat"><b>${done.size}/${D.ships.length}</b><span>investigados</span></div>
-    <div class="stat"><b>${money(spent)}</b><span>invertido</span></div>
-    <div class="stat"><b>${money(total-spent)}</b><span>falta para tenerlo todo</span></div>
-    <div class="stat"><b>${av.length}</b><span>disponibles ahora · ${money(av.reduce((a,s)=>a+s.cost,0))}</span></div>`;
+  const pct = total ? Math.round(spent / total * 100) : 0;
+  $("#shipStats").innerHTML = `<div class="usum-top"><b>Tu progreso</b><span class="num muted">${done.size} de ${D.ships.length} envíos investigados</span></div>
+    <div class="ubar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+    <div class="usum-nums">
+      <div><b class="num">${money(spent)}</b><span>ya invertido</span></div>
+      <div><b class="num">${money(total - spent)}</b><span>te falta para investigarlo todo</span></div>
+      <div><b class="num">${av.length}</b><span>puedes investigar ya (${money(sumBy(av, s => s.cost))})</span></div>
+    </div>`;
+  const q = (shipState.q||"").trim();
   const show = s => (shipState.cat==="all" || s.cat===shipState.cat) && (shipState.zone==="all" || zoneOfTier(s.tier)===shipState.zone) &&
-    (shipState.show==="all" || (shipState.show==="avail"&&avail(s)) || (shipState.show==="todo"&&!done.has(s.id)) || (shipState.show==="done"&&done.has(s.id)) || (shipState.show==="jail"&&s.years>0));
+    (!q || matches(BY[s.s] || {n:s.n}, q)) &&
+    (shipState.show==="all" || (shipState.show==="avail"&&avail(s)) || (shipState.show==="todo"&&!done.has(s.id)) || (shipState.show==="done"&&done.has(s.id)) || (shipState.show==="plan"&&plan.has(s.id)));
   // prerequisites first, then by zone and price
   const order = list => { const inList = new Set(list.map(s=>s.id)); const seen = new Set(), out = []; const visit = s => { if (seen.has(s.id)) return; seen.add(s.id); s.req.forEach(r => inList.has(r) && visit(byId[r])); out.push(s); }; list.slice().sort((a,b)=>(a.tier||0)-(b.tier||0)||a.cost-b.cost).forEach(visit); return out; };
   const groups = shipState.group === "zone"
-    ? ["z0","z1","z2","z3"].map(z => ({t:ZONES[z].t, badge:zoneBadge(z), all:D.ships.filter(s => zoneOfTier(s.tier)===z)}))
-    : [...new Set(D.ships.map(s => s.cat))].map(c => ({t:SHIPCAT_ES[c]||c, badge:"", all:D.ships.filter(s => s.cat===c)}));
-  const row = s => `<div class="ship-row ${done.has(s.id)?"done":""} ${avail(s)?"avail":""}">
-      <input type="checkbox" data-ship="${esc(s.id)}" ${done.has(s.id)?"checked":""} aria-label="Ya tengo ${esc(s.n)}">
-      ${ico(s.i, s.r, 40)}
-      <div style="min-width:0"><div class="sname">${s.s&&BY[s.s]?`<button data-item="${esc(s.s)}">${esc(s.n)}</button>`:esc(s.n)} ${s.new?'<span class="pill gold">NUEVO</span>':""}</div>
-        <div class="sreq">${esc(tType(s.type))}${shipState.group==="zone"?" · "+esc(SHIPCAT_ES[s.cat]||s.cat):""}${s.req.length?` · antes: ${s.req.map(r=>esc(byId[r]?.n||r)).join(", ")}`:" · sin envíos previos"}</div></div>
-      <div class="sprice"><span class="num" style="font-weight:700">${money(s.cost)}</span><span>${!zoneOk(s)&&!done.has(s.id)?`<span class="pill bad">falta zona</span> `:""}${zoneBadge(zoneOfTier(s.tier))} ${s.years?`<span class="pill bad">${s.years} años</span>`:""}</span>${s.buy?`<span class="note num">luego cuesta ${money(s.buy)}</span>`:""}</div>
-    </div>`;
+    ? ["z0","z1","z2","z3"].map(z => ({key:"z:"+z, t:ZONES[z].t, badge:zoneBadge(z), all:D.ships.filter(s => zoneOfTier(s.tier)===z)}))
+    : [...new Set(D.ships.map(s => s.cat))].map(c => ({key:"c:"+c, t:SHIPCAT_ES[c]||c, badge:"", all:D.ships.filter(s => s.cat===c)}));
+  const card = s => {
+    const isDone = done.has(s.id), a = avail(s), inPlan = plan.has(s.id);
+    const req = s.req.map(r => byId[r]).filter(Boolean);
+    const status = isDone ? `<span class="ust good">Investigado</span>` : a ? `<span class="ust gold">Puedes investigarlo ya</span>`
+      : !zoneOk(s) ? `<span class="ust bad">Tu base no llega a esa zona</span>` : `<span class="ust">Falta el envío previo</span>`;
+    return `<article class="ucard ${isDone?"done":a?"avail":""} ${inPlan?"inplan":""}">
+      <div class="uc-top">${ico(s.i, s.r, 52)}<div class="uc-id"><button class="uc-name" data-item="${esc(s.s)}">${esc(s.n)}</button><div class="uc-sub">${esc(tType(s.type))}${shipState.group==="zone"?" · "+esc(SHIPCAT_ES[s.cat]||s.cat):""}</div></div></div>
+      ${status}
+      <div class="uc-req">${req.length ? `Antes: ${req.map(r => `<b>${esc(r.n)}</b>`).join(", ")}` : "No necesita nada antes"}</div>
+      <div class="uc-money"><div><span>Investigar</span><b class="num">${s.cost ? money(s.cost) : "Gratis"}</b></div><div><span>Comprar</span><b class="num">${money(s.buy)}</b></div></div>
+      <div class="uc-tags">${zoneBadge(zoneOfTier(s.tier))}${s.years?`<span class="pill bad">${fmtN(s.years)} años de cárcel</span>`:""}${s.new?'<span class="pill gold">Nuevo</span>':""}</div>
+      <div class="uc-act"><button type="button" class="tg have" data-have="${esc(s.id)}" aria-pressed="${isDone}">${isDone?"✓ Lo tengo":"Lo tengo"}</button><button type="button" class="tg plan" data-plan="${esc(s.id)}" aria-pressed="${inPlan}">${inPlan?"✓ En el cálculo":"+ Calcular"}</button></div>
+    </article>`;
+  };
   $("#shipList").innerHTML = groups.map(g => {
     const list = order(g.all.filter(show));
     if (!list.length) return "";
-    const gCost = g.all.reduce((a,s)=>a+s.cost,0), gDone = g.all.filter(s=>done.has(s.id)).reduce((a,s)=>a+s.cost,0);
-    return `<div class="panel" style="padding:0;overflow:hidden"><div class="row" style="justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)"><div class="row">${g.badge}<h3>${esc(g.t)}</h3></div><span class="num muted">${money(gDone)} de ${money(gCost)}</span></div>
-    ${list.map(row).join("")}</div>`;
-  }).join("") || `<div class="empty">Nada que mostrar con este filtro.</div>`;
+    const gCost = sumBy(g.all, s => s.cost), gDone = sumBy(g.all.filter(s => done.has(s.id)), s => s.cost);
+    const gPct = gCost ? Math.round(gDone / gCost * 100) : 100;
+    const nDone = g.all.filter(s => done.has(s.id)).length;
+    return `<section class="ugroup"><div class="ugroup-head">${g.badge}<h3>${esc(g.t)}</h3>
+        <span class="ugroup-meta"><span class="mini"><i style="width:${gPct}%"></i></span><span class="num muted">${nDone}/${g.all.length} · ${money(gDone)} de ${money(gCost)}</span></span>
+        <button type="button" class="btn sm" data-addgroup="${esc(g.key)}">+ Calcular los que me faltan</button></div>
+      <div class="ugrid">${list.map(card).join("")}</div></section>`;
+  }).join("") || `<div class="empty">Nada que mostrar con estos filtros.</div>`;
+  renderCalc();
+}
+/* everything the chosen unlocks need: the unlocks themselves plus missing prerequisites, in research order */
+function calcData(){
+  const {done, byId} = shipCtx();
+  const sel = calc.sel.filter(id => byId[id]);
+  const need = [], seen = new Set();
+  const visit = id => { if (seen.has(id)) return; seen.add(id); const s = byId[id]; s.req.forEach(visit); if (!done.has(id)) need.push(s); };
+  sel.forEach(visit);
+  const qty = id => Math.max(0, +(calc.qty[id] ?? 1) || 0);
+  const research = sumBy(need, s => s.cost);
+  const buy = sumBy(sel, id => (byId[id].buy || 0) * qty(id));
+  const chain = [...seen].map(id => byId[id]);
+  return {sel, need, research, buy, qty, done, byId,
+    years: Math.max(0, ...chain.map(s => s.years || 0)), tier: Math.max(0, ...chain.map(s => s.tier || 0))};
+}
+function renderCalc(){
+  const box = $("#calc"); if (!box) return;
+  const c = calcData(), selSet = new Set(c.sel);
+  const allCost = sumBy(D.ships, s => s.cost), allBuy = sumBy(D.ships, s => s.buy);
+  const left = sumBy(D.ships.filter(s => !c.done.has(s.id)), s => s.cost);
+  let h = `<div class="calc-head"><h3>Calculadora</h3>${c.sel.length ? `<button type="button" class="btn sm ghost" id="calcClear">Vaciar</button>` : ""}</div>`;
+  if (!c.sel.length) {
+    h += `<p class="note calc-empty">Pulsa <b>+ Calcular</b> en los desbloqueos que quieras. Te sumo lo que cuesta investigarlos, contando los envíos previos que aún no tengas, y lo que cuesta comprarlos.</p>`;
+  } else {
+    h += `<div class="lbl">Lo que quieres (${c.sel.length})</div><ul class="clist">${c.sel.map(id => { const s = c.byId[id]; return `<li class="crow">
+        <span class="cic">${ico(s.i, s.r, 34)}</span>
+        <button class="uc-name cnm" data-item="${esc(s.s)}">${esc(s.n)}</button>
+        <span class="num cpr">${money(s.buy * c.qty(id))}</span>
+        <label class="cqty">Comprar <input type="number" min="0" max="999" step="1" inputmode="numeric" data-qty="${esc(id)}" value="${c.qty(id)}" aria-label="Cuántos ${esc(s.n)} comprar"> × ${money(s.buy)}</label>
+        <button type="button" class="crm" data-rm="${esc(id)}" aria-label="Quitar ${esc(s.n)}">✕</button></li>`; }).join("")}</ul>`;
+    h += `<div class="lbl">Tienes que investigar, en este orden</div>`;
+    h += c.need.length ? `<ol class="cneed">${c.need.map(s => `<li><span>${esc(s.n)}${selSet.has(s.id) ? "" : ` <span class="pill">previo</span>`}</span><span class="num">${s.cost ? money(s.cost) : "gratis"}</span></li>`).join("")}</ol>`
+      : `<p class="note" style="margin:0">Ya tienes investigado todo lo que has elegido: solo te queda comprarlo.</p>`;
+    h += `<dl class="ctot">
+        <dt>Investigar (${c.need.length} envío${c.need.length === 1 ? "" : "s"})</dt><dd class="num">${money(c.research)}</dd>
+        <dt>Comprar</dt><dd class="num">${money(c.buy)}</dd>
+        <dt class="big">Total</dt><dd class="big num">${money(c.research + c.buy)}</dd></dl>
+      <div class="creq">Necesitas la base en ${c.tier ? zoneBadge(zoneOfTier(c.tier)) + (c.tier < 3 ? " o superior" : "") : "cualquier zona"}${c.years ? ` y <b>${fmtN(c.years)} años de cárcel</b> acumulados` : ""}.</div>
+      ${c.need.length ? `<button type="button" class="btn sm" id="calcMark">Ya lo he investigado: marcarlo como mío</button>` : ""}`;
+  }
+  const zrows = ["z0","z1","z2","z3"].map(z => { const L = D.ships.filter(s => zoneOfTier(s.tier) === z); return `<tr><td>${zoneBadge(z)}</td><td class="n">${money(sumBy(L, s => s.cost))}</td><td class="n">${money(sumBy(L, s => s.buy))}</td></tr>`; }).join("");
+  h += `<div class="call">
+      <h3>Todo el juego</h3>
+      <dl class="ctot">
+        <dt>Investigar los ${D.ships.length} envíos</dt><dd class="num">${money(allCost)}</dd>
+        <dt>Comprar uno de cada</dt><dd class="num">${money(allBuy)}</dd>
+        <dt class="big">Desbloquear y comprar todo</dt><dd class="big num">${money(allCost + allBuy)}</dd></dl>
+      ${left < allCost ? `<p class="note" style="margin:0">Con lo que ya tienes, te faltan <b>${money(left)}</b> de investigación: <b>${money(left + allBuy)}</b> contando la compra de todo.</p>` : ""}
+      <details class="czones"><summary>Por zonas</summary>
+        <table class="ztab"><thead><tr><th>Zona</th><th class="n">Investigar</th><th class="n">Comprar</th></tr></thead><tbody>${zrows}</tbody></table></details>
+    </div>`;
+  box.innerHTML = h;
+  const fab = $("#calcFab");
+  if (fab) { fab.hidden = !c.sel.length; fab.textContent = `Calculadora · ${c.sel.length} · ${money(c.research + c.buy)}`; }
 }
 function bindShips(){
-  const byId = Object.fromEntries(D.ships.map(s=>[s.id,s]));
-  $("#shipList").addEventListener("change", e => {
-    const id = e.target.dataset.ship; if (!id) return;
-    const done = new Set(store.get("ships", []));
-    if (e.target.checked) { const add = x => { if (done.has(x)) return; done.add(x); (byId[x]?.req||[]).forEach(add); }; add(id); }
-    else { const rem = x => { done.delete(x); D.ships.filter(s => s.req.includes(x) && done.has(s.id)).forEach(s => rem(s.id)); }; rem(id); }
-    store.set("ships", [...done]); renderShips();
+  const byId = shipById();
+  const rerender = () => renderShips();
+  $("#shipList").addEventListener("click", e => {
+    const have = e.target.closest("[data-have]"), pl = e.target.closest("[data-plan]"), grp = e.target.closest("[data-addgroup]");
+    if (have) {
+      const id = have.dataset.have, done = new Set(store.get("ships", []));
+      if (!done.has(id)) { const add = x => { if (done.has(x)) return; done.add(x); (byId[x]?.req||[]).forEach(add); }; add(id); }
+      else { const rem = x => { done.delete(x); D.ships.filter(s => s.req.includes(x) && done.has(s.id)).forEach(s => rem(s.id)); }; rem(id); }
+      store.set("ships", [...done]); rerender();
+    } else if (pl) {
+      const id = pl.dataset.plan;
+      calc.sel = calc.sel.includes(id) ? calc.sel.filter(x => x !== id) : [...calc.sel, id];
+      saveCalc(); rerender();
+    } else if (grp) {
+      const [kind, val] = grp.dataset.addgroup.split(/:(.*)/s);
+      const done = new Set(store.get("ships", []));
+      const add = D.ships.filter(s => (kind === "z" ? zoneOfTier(s.tier) === val : s.cat === val) && !done.has(s.id) && !calc.sel.includes(s.id)).map(s => s.id);
+      calc.sel = [...calc.sel, ...add]; saveCalc(); rerender();
+      toast(add.length ? `${add.length} añadidos a la calculadora` : "Ya estaban todos en la calculadora");
+    }
   });
-  $("#shipZones").addEventListener("click", e => { const b=e.target.closest("[data-z]"); if(!b)return; shipState.zone=b.dataset.z; $$("#shipZones .chip").forEach(c=>c.classList.toggle("on",c===b)); store.set("shipState",shipState); renderShips(); });
+  $("#calc").addEventListener("click", e => {
+    const rm = e.target.closest("[data-rm]");
+    if (rm) { calc.sel = calc.sel.filter(x => x !== rm.dataset.rm); delete calc.qty[rm.dataset.rm]; saveCalc(); rerender(); }
+    else if (e.target.closest("#calcClear")) { calc = {sel:[], qty:{}}; saveCalc(); rerender(); }
+    else if (e.target.closest("#calcMark")) {
+      const done = new Set(store.get("ships", [])); calcData().need.forEach(s => done.add(s.id));
+      store.set("ships", [...done]); rerender(); toast("Marcados como investigados");
+    }
+  });
+  $("#calc").addEventListener("change", e => {
+    const id = e.target.dataset.qty; if (!id) return;
+    calc.qty[id] = Math.max(0, Math.min(999, Math.round(+e.target.value) || 0)); saveCalc(); renderCalc();
+  });
+  $("#calcFab").addEventListener("click", () => $("#calc").scrollIntoView({behavior:"smooth", block:"start"}));
+  const segBind = (id, key) => $("#"+id).addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; shipState[key] = b.dataset.v; $$("#"+id+" button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); store.set("shipState", shipState); renderShips(); });
+  segBind("shipShow", "show"); segBind("shipZones", "zone");
+  let qt; $("#shipQ").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { shipState.q = e.target.value; store.set("shipState", shipState); renderShips(); }, 120); });
   $("#shipCat").addEventListener("change", e => { shipState.cat = e.target.value; store.set("shipState",shipState); renderShips(); });
   $("#myZone").addEventListener("change", e => { store.set("myZone", +e.target.value); renderShips(); });
   $("#shipGroup").addEventListener("change", e => { shipState.group = e.target.value; store.set("shipState",shipState); renderShips(); });
-  $("#shipShow").addEventListener("click", e => { const b=e.target.closest("[data-s]"); if(!b)return; shipState.show=b.dataset.s; $$("#shipShow .chip").forEach(c=>c.classList.toggle("on",c===b)); store.set("shipState",shipState); renderShips(); });
   let armed = false;
-  $("#shipReset").addEventListener("click", e => { if (!armed) { armed = true; e.target.textContent = "Pulsa otra vez para confirmar"; setTimeout(()=>{armed=false; e.target.textContent="Desmarcar todo";}, 3000); return; } store.set("ships", []); armed=false; e.target.textContent="Desmarcar todo"; renderShips(); toast("Desbloqueos reiniciados"); });
+  $("#shipReset").addEventListener("click", e => { if (!armed) { armed = true; e.target.textContent = "Pulsa otra vez para confirmar"; setTimeout(()=>{armed=false; e.target.textContent="Desmarcar lo que tengo";}, 3000); return; } store.set("ships", []); armed=false; e.target.textContent="Desmarcar lo que tengo"; renderShips(); toast("Desbloqueos reiniciados"); });
   renderShips();
 }
 
@@ -1103,14 +1315,17 @@ VIEWS.produccion = () => {
 
 /* --- cargo --- */
 let cargoSort = {k:"openMs", d:1};
+const BENCH_ES = {"Cargo Workbench":"Banco de carga", "Lab Table":"Mesa de laboratorio"};
 VIEWS.carga = () => `<div class="view-head"><div><div class="eyebrow">${D.cargo.length} tipos de carga</div><h2>Carga: tiempos de apertura y valor</h2>
-  <p>La carga va a mano o en el maletero. Se puede vender al contrabandista tal cual o abrir en el banco indicado. "Si te arrestan" es lo que pierdes al ser detenido con ella.</p></div></div>
+  <p>La carga se lleva a mano o en el maletero. Toda se puede vender tal cual; la que tiene sitio en «Dónde» también se puede abrir allí, y tarda lo que pone en «Abrir». «Si te arrestan» es lo que pierdes si te detienen con ella encima.</p></div></div>
   <div class="filters">${rarChips("cargoRar", [...new Set(D.cargo.map(c=>c.rarity))].sort(), cargoRar, D.cargo.reduce((a,c)=>(a[c.rarity]=(a[c.rarity]||0)+1,a),{}))}</div>
   <div class="tbl-wrap"><table id="cargoT"><thead><tr><th class="sort" data-k="name">Carga</th><th class="sort" data-k="group">Grupo</th><th class="sort n" data-k="openMs">Abrir</th><th>Dónde</th><th class="sort n" data-k="sell">Venta</th><th class="sort n" data-k="arrest">Si te arrestan</th></tr></thead><tbody></tbody></table></div>`;
 function renderCargo(){
   const k = cargoSort.k, d = cargoSort.d;
-  const rows = D.cargo.filter(c => rarOk(cargoRar, c.rarity)).sort((a,b)=>{ const x=a[k], y=b[k]; return (x<y?-1:x>y?1:0)*d || a.rarity-b.rarity; });
-  $("#cargoT tbody").innerHTML = rows.map(c=>{ const it = slugByName(c.name); return `<tr><td><div class="cell-item">${ico(it?.i, c.rarity, 32)}<div><div style="font-weight:600">${esc(c.name)}</div><span class="rtag r${c.rarity}">${RAR[c.rarity]}</span></div></div></td><td>${esc(CARGO_GROUP_ES[c.group]||c.group)}</td><td class="n">${humanDur(c.openMs)}</td><td>${esc(c.bench||"No se abre")}</td><td class="n">${money(c.sell)}</td><td class="n">${money(c.arrest)}</td></tr>`; }).join("");
+  /* only cargo that is opened at a bench has an opening time; the rest is sold as it is */
+  const val = (c, key) => key === "openMs" ? (c.bench ? c.openMs : (d > 0 ? Infinity : -Infinity)) : c[key];
+  const rows = D.cargo.filter(c => rarOk(cargoRar, c.rarity)).sort((a,b)=>{ const x=val(a,k), y=val(b,k); return (x<y?-1:x>y?1:0)*d || a.rarity-b.rarity; });
+  $("#cargoT tbody").innerHTML = rows.map(c => `<tr class="r${c.rarity}"><td><div class="cargo-name"><div style="font-weight:600">${esc(c.name)}</div><span class="rtag r${c.rarity}">${RAR[c.rarity]}</span></div></td><td>${esc(CARGO_GROUP_ES[c.group]||c.group)}</td><td class="n">${c.bench ? humanDur(c.openMs) : `<span class="muted">—</span>`}</td><td>${c.bench ? esc(BENCH_ES[c.bench]||c.bench) : `<span class="muted">No se abre, se vende tal cual</span>`}</td><td class="n">${money(c.sell)}</td><td class="n">${money(c.arrest)}</td></tr>`).join("");
 }
 function bindCargo(){ bindRarChips("cargoRar", () => cargoRar, v => { cargoRar = v; store.set("cargoRar", v); }, renderCargo); $("#cargoT thead").addEventListener("click", e => { const th = e.target.closest("[data-k]"); if(!th) return; cargoSort = {k:th.dataset.k, d: cargoSort.k===th.dataset.k ? -cargoSort.d : (th.dataset.k==="name"||th.dataset.k==="group"?1:-1)}; renderCargo(); }); renderCargo(); }
 
